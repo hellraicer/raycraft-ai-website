@@ -217,6 +217,24 @@
       .nav-links { display: none; }
       .grid-2 { grid-template-columns: 1fr; }
     }
+
+    section[id]{scroll-margin-top:70px}
+    .previewbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;flex-wrap:wrap}
+    .previewbar button{font:inherit;font-size:.88rem;font-weight:600;background:transparent;color:var(--text);border:0;border-radius:8px;padding:8px 16px;cursor:pointer}
+    .previewbar button[aria-pressed=true]{background:#69ead5;color:#092636}
+    .previewbar div{background:#050c16;border:1px solid var(--border);padding:3px;border-radius:11px}
+    .previewbar span{font-weight:600}
+    .preview{box-shadow:0 20px 70px #0094861c}
+    .learn-row{align-items:center;margin-top:38px}
+    .learn-row p,.license-note{color:var(--text-muted);margin:14px 0}
+    .card .btn{margin-top:20px}
+    #license details{padding:18px;border:1px solid var(--border);border-radius:14px}
+    #license summary{cursor:pointer;color:var(--accent)}
+    #license pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;margin:20px 0 0}
+    @media(max-width:1120px){.nav-links{display:none}}
+    @media(max-width:940px){.grid-2{grid-template-columns:minmax(0,1fr)}}
+    @media(max-width:520px){.brand .badge{display:none}.container{padding-inline:16px}.brand{font-size:1rem}.previewbar{justify-content:center}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
   </style>
 </head>
 <body>
@@ -229,6 +247,7 @@
       </div>
       <div class="nav-right">
         <nav class="nav-links">
+          <a href="#license" data-i18n="nav-license">Lizenz</a>
           <a href="#ai" data-i18n="nav-ai">KI & Lernen</a>
           <a href="#geometry" data-i18n="nav-geo">Geometrie</a>
           <a href="#workshop" data-i18n="nav-ws">Werkstatt</a>
@@ -236,9 +255,9 @@
           <a href="#cli" data-i18n="nav-cli">CLI</a>
           <a href="https://github.com/hellraicer/RayCraft" target="_blank" rel="noopener">RayCraft Slicer</a>
         </nav>
-        <div class="lang-toggle" onclick="toggleLanguage()" title="DE / EN">
-          <button class="lang-btn active" id="lang-de">DE</button>
-          <button class="lang-btn" id="lang-en">EN</button>
+        <div class="lang-toggle" title="DE / EN">
+          <button class="lang-btn active" id="lang-de" onclick="toggleLanguage('de')">DE</button>
+          <button class="lang-btn" id="lang-en" onclick="toggleLanguage('en')">EN</button>
         </div>
       </div>
     </div>
@@ -256,6 +275,7 @@
             ohne laufenden Slicer oder Cloud-Zwang.
           </p>
           <div class="btn-group">
+            <a class="btn btn-secondary" href="#license" data-i18n="nav-license">Lizenz</a>
             <a class="btn btn-primary" href="#ai" id="btn-ai">KI-Funktionen ansehen</a>
             <a class="btn btn-secondary" href="https://github.com/hellraicer/RayCraft" target="_blank" rel="noopener" id="btn-slicer">RayCraft Slicer auf GitHub</a>
           </div>
@@ -263,14 +283,18 @@
 
         <div class="stats">
           <div class="stat"><strong>v0.9.46</strong><span data-i18n="st-ver">Aktuelle Version</span></div>
-          <div class="stat"><strong>100% lokal</strong><span data-i18n="st-loc">127.0.0.1 · Offline</span></div>
+          <div class="stat"><strong data-i18n="local">100% lokal</strong><span data-i18n="st-loc">127.0.0.1 · Offline</span></div>
           <div class="stat"><strong>26</strong><span data-i18n="st-dir">Ausrichtungsrichtungen</span></div>
           <div class="stat"><strong>128 MiB</strong><span data-i18n="st-stl">Max. STL-Größe</span></div>
-          <div class="stat"><strong>32 Teile</strong><span data-i18n="st-plate">Pro Bauplatte</span></div>
+          <div class="stat"><strong data-i18n="pieces">32 Teile</strong><span data-i18n="st-plate">Pro Bauplatte</span></div>
         </div>
 
-        <figure class="shot" style="max-width: 1040px; margin: 0 auto;">
-          <img id="img-overview" src="docs/overview-de.png" alt="RayCraft AI Dashboard" onerror="handleImgError(this, 'docs/overview-de.png')" />
+        <figure class="shot preview" style="max-width: 1040px; margin: 0 auto;">
+          <div class="previewbar"><span data-i18n="preview">Dashboard-Vorschau</span><div>
+          <button type="button" id="day" aria-pressed="false" onclick="preview(false)" data-i18n="light">Hell</button>
+          <button type="button" id="night" aria-pressed="true" onclick="preview(true)" data-i18n="dark">Dunkel</button>
+          </div></div>
+          <img id="img-overview" src="docs/overview-night-de.png" alt="RayCraft AI Dashboard" onerror="handleImgError(this, 'docs/overview-de.png')" />
           <figcaption>
             <strong data-i18n="ov-t">Dashboard-Übersicht (125 synthetische Beispieldrucke)</strong>
             <p data-i18n="ov-p">Bestätigte Drucke, Erfolgsquote, Fehlerverteilung und aktive Lernmodelle auf einen Blick.</p>
@@ -347,7 +371,11 @@
             <p data-i18n="ai6-p">Standardmäßig bleibt alles offline. Wer möchte, kann über den separaten Node.js-24-Client (<code>cloud/sync.mjs</code>) gruppierte, anonyme Zähler erst nach ausdrücklicher Bestätigung (<code>SENDEN</code> / <code>LERNEN</code>) teilen und jederzeit widerrufen.</p>
           </div>
         </div>
-      </div>
+      <div class="grid-2 learn-row"><div><h2 data-i18n="checks">Welche Prüfung hilft bei meinem Drucker?</h2>
+<p data-i18n="learn-order">Bestätige eine umgesetzte Empfehlung. Nach zehn weiteren Drucken vergleicht das Dashboard die Ergebnisse mit den zehn davor. Ab drei getrennten Kontrollen beeinflussen die jüngsten zwölf auswertbaren Vergleiche die Reihenfolge der Hinweise für dieses Gerät und Harz. Die Druckparameter bleiben unverändert.</p></div>
+<figure class="shot"><img id="priority" loading="lazy" src="docs/priority-de.png" alt="RayCraft AI · Priorität"/>
+<figcaption><p data-i18n="example">Beispieldaten · Drei Verbesserungen nach Haftungsprüfungen. Der Vergleich belegt keine Ursache.</p></figcaption></figure></div>
+</div>
     </section>
 
     <!-- Geometry & Supports -->
@@ -475,7 +503,7 @@
           <div class="callout-icon">ℹ</div>
           <div>
             <h4 data-i18n="br-h">Slicer-Anbindung</h4>
-            <p data-i18n="br-p">Die Bridge unterstützt im Normalbetrieb Protokoll 2 und Offline-Wiedergabe. Ein optionaler Modus für Analyseaufträge mit Ergebnissen im Dashboard befindet sich in Entwicklung. Live-Zugriff auf den Slicer und ein installierbares Plugin-Paket stehen noch aus.</p>
+            <p data-i18n="br-p">Das signierte Plugin für RayCraft 0.4.0-beta.10 liest mit deiner Erlaubnis Szenendaten. Der Test unter Windows bestätigte Import und Analyse. Weil beta.10 keine Modellnetze liefert, zeigt RayCraft ein Teilergebnis. Für die vollständige Geometrieprüfung öffnest du die STL in der eigenständigen Werkstatt.</p>
           </div>
         </div>
       </div>
@@ -530,11 +558,90 @@ cargo run --release --locked --offline --bin learn -- ensemble examples/feedback
         </div>
       </div>
     </section>
-  </main>
+  <section id="license"><div class="container">
+<h2 data-i18n="license-title">Lizenz des AI-Plugins</h2>
+<div class="grid-2 learn-row">
+<article class="card"><h3 data-i18n="hobby">Hobby und Bildung</h3><p data-i18n="free">Private Projekte, Geschenke und nichtkommerzielle Lehre, Forschung und gemeinnützige Arbeit sind kostenlos. Für die Weitergabe gelten die Bedingungen in Abschnitt 4.</p></article>
+<article class="card"><h3 data-i18n="business">Geschäftliche Nutzung</h3><p data-i18n="agreement">Für geschäftliche Nutzung ist vorab eine schriftliche Vereinbarung erforderlich. Das gilt auch für einen einzelnen Drucker, Auftragsdruck, interne Prototypen und OEM-Integration.</p>
+<a class="btn btn-primary" href="https://github.com/hellraicer" data-i18n="contact">Kontakt auf GitHub</a></article></div>
+<p class="license-note" data-i18n="earlier">Frühere Lizenzrechte bleiben bestehen. Das zuvor gebaute beta.10-Paket 0.9.46 steht weiterhin unter AGPL-3.0-only. Die neuen Bedingungen gelten für das AI-Plugin ab dem Lizenzwechsel, unabhängig von RayCraft Slicer und dieser Website.</p>
+<details><summary data-i18n="terms">Lizenztext (Englisch)</summary><pre lang="en">RayCraft AI Plugin Non-Commercial License 1.0
+
+Copyright (c) 2026 hellraicer and the respective contributors
+
+1. Covered work and earlier grants
+
+This license applies to the RayCraft AI Plugin code, build scripts,
+documentation and artwork first offered under these terms, including
+compiled copies of that work. It takes effect with the revision introducing
+this file after commit 30e6a3836d8f55bdb2cdadc531034dc100834405.
+The license covers only rights the respective rights holders can grant.
+
+Earlier licenses remain valid for the material distributed under them.
+In particular, earlier AGPL grants and the previously built 0.9.46 beta.10
+package remain governed by their original terms. See LICENSES/AGPL-3.0-only.txt.
+Separate components, dependencies, the RayCraft slicer and third-party
+material retain their own licenses. This license does not limit independent
+implementations, existing permissions or rights granted by law.
+
+2. Free non-commercial use
+
+For the term of the applicable copyrights, each rights holder gives you
+a worldwide, non-exclusive, royalty-free right to run, inspect, copy,
+adapt, build and distribute the covered work, with or without changes,
+for non-commercial purposes under the conditions below. Personal projects,
+gifts, non-commercial teaching, research and charitable activities qualify.
+You need not publish changes you keep private.
+
+3. Commercial use
+
+Before using the covered work for a business, compensation or a direct or
+indirect commercial benefit, obtain a separate written agreement from the
+relevant rights holders. This applies even to a single printer, a contractor,
+a new venture or an activity that has not yet made a profit.
+
+Examples include making products for sale, paid printing, operating a
+commercial print farm, internal prototyping or production, commercial
+development and testing, and providing a paid service using the work.
+The same applies to OEM integration, preinstallation, bundling with
+hardware sold or leased, commercial updates, white-label offerings,
+paid access, sales, rental and sublicensing for a fee.
+
+Non-commercial compatibility work for a commercially sold printer is
+permitted. This license grants us no rights in your designs, print data
+or printed objects. See COMMERCIAL.md for licensing inquiries.
+
+4. Redistributing copies and modifications
+
+Give copies away without charge. Include this license and preserve all
+copyright, attribution and third-party notices. Describe your changes and
+their dates. Offer your changes to recipients under these same terms
+without adding restrictions. When sharing binaries, supply the matching
+source, changes and build scripts with them or provide a working free
+download throughout the period you distribute the binaries.
+
+No trademark license is granted. You may accurately identify the origin
+and compatibility of the software. Unchanged copies may keep the original
+branding. Give modified distributions a distinct name and branding, mark
+them as unofficial and do not imply endorsement.
+
+5. Termination and responsibility
+
+Breach ends your rights under this license automatically. Recipients who
+comply retain their rights.
+
+To the extent allowed by applicable law, the work is provided as is,
+without warranties, including warranties of fitness for a particular
+purpose, merchantability and non-infringement. To that extent the authors
+and rights holders accept no liability for claims or losses arising from
+its use, including lost data, failed prints and damage to equipment.
+</pre></details>
+</div></section>
+</main>
 
   <footer>
     <div class="container">
-      <p id="footer-copy">© 2026 RayCraft AI Plugin (v0.9.46) · <strong>All Rights Reserved</strong> · <a href="https://github.com/hellraicer/RayCraft" target="_blank" rel="noopener">RayCraft Slicer</a></p>
+      <p id="footer-copy">© 2026 Hellraicer · Website · <strong>All Rights Reserved</strong> · <a href="https://github.com/hellraicer/RayCraft" target="_blank" rel="noopener">RayCraft Slicer</a></p>
       <p id="footer-note">Lokale Verarbeitung ohne Netzwerkzwang. Optionale Synchronisierung nur mit ausdrücklicher Zustimmung.</p>
     </div>
   </footer>
@@ -573,11 +680,11 @@ cargo run --release --locked --offline --bin learn -- ensemble examples/feedback
         "sim-title": "Schichtsimulation & Fehlerkorrektur", "sim-desc": "Schätzt Ablösekräfte pro Schicht anhand von Querschnitt, Hubtempo und Kammerfläche – und vergleicht Varianten vor dem Druck.",
         "c-t": "Variantenvergleich & Korrekturvorschläge", "c-p": "Vergleicht zwölf Varianten ohne trainiertes Modell; markierte Kontakte zeigen zusätzliche Stützen.",
         "ph-t": "Vollständige Schichtsimulation", "ph-p": "Gesamte Ablösekraft-Kurve über die Bauhöhe mit Hervorhebung kritischer Schichten.",
-        "br-h": "Slicer-Anbindung", "br-p": "Die Bridge unterstützt im Normalbetrieb Protokoll 2 und Offline-Wiedergabe. Ein optionaler Modus für Analyseaufträge mit Ergebnissen im Dashboard befindet sich in Entwicklung. Live-Zugriff auf den Slicer und ein installierbares Plugin-Paket stehen noch aus.",
+        "br-h": "Slicer-Anbindung",
         "cli-title": "CLI-Schnellstart (Rust 1.97.1 & Cargo)", "cli-desc": "Alle Befehle arbeiten nach dem ersten <code>cargo fetch --locked</code> offline und verändern keine Eingabedateien.",
         "c1": "1. Abhängigkeiten laden, bauen & Dashboard", "c2": "2. STL prüfen, ausrichten & vorbereiten", "c3": "3. Drift, Transfer & Ensemble",
         "disc-h": "Wichtiger Hinweis", "disc-p": "Alle geometrischen Bewertungen, KI-Scores, Drift-Alarme und Kraftkalibrierungen sind Heuristiken zur Entscheidungshilfe. Sie garantieren keinen erfolgreichen Druck und ersetzen nicht die Kontrolle von Wandstärken, Abfluss und Stützen im Slicer.",
-        "footer-copy": "© 2026 RayCraft AI Plugin (v0.9.46) · <strong>All Rights Reserved</strong> · <a href='https://github.com/hellraicer/RayCraft' target='_blank' rel='noopener'>RayCraft Slicer</a>",
+        "footer-copy": "© 2026 Hellraicer · Website · <strong>All Rights Reserved</strong> · <a href='https://github.com/hellraicer/RayCraft' target='_blank' rel='noopener'>RayCraft Slicer</a>",
         "footer-note": "Lokale Verarbeitung ohne Netzwerkzwang. Optionale Synchronisierung nur mit ausdrücklicher Zustimmung."
       },
       en: {
@@ -612,15 +719,17 @@ cargo run --release --locked --offline --bin learn -- ensemble examples/feedback
         "sim-title": "Layer simulation & corrections", "sim-desc": "Estimates peel forces per layer from cross-section, lift speed and cavity area — and compares variants before printing.",
         "c-t": "Variant comparison & corrections", "c-p": "Compares twelve variants without a trained model; highlighted contacts show proposed extra supports.",
         "ph-t": "Full layer simulation", "ph-p": "Full release force profile across build height highlighting critical layers.",
-        "br-h": "Slicer integration", "br-p": "The default bridge supports protocol 2 and offline replay. An opt-in analysis job mode with dashboard results is in development. Live slicer access and an installable plugin package are pending.",
+        "br-h": "Slicer integration",
         "cli-title": "CLI quick start (Rust 1.97.1 & Cargo)", "cli-desc": "After the initial <code>cargo fetch --locked</code>, all commands run offline and leave input files unchanged.",
         "c1": "1. Fetch dependencies, build & dashboard", "c2": "2. Inspect, orient & prepare STL", "c3": "3. Drift, transfer & ensemble",
         "disc-h": "Important notice", "disc-p": "All geometric evaluations, AI scores, drift warnings and force calibrations are heuristic decision aids. They do not guarantee print success and do not replace checking walls, drainage and supports in your slicer.",
-        "footer-copy": "© 2026 RayCraft AI Plugin (v0.9.46) · <strong>All Rights Reserved</strong> · <a href='https://github.com/hellraicer/RayCraft' target='_blank' rel='noopener'>RayCraft Slicer</a>",
+        "footer-copy": "© 2026 Hellraicer · Website · <strong>All Rights Reserved</strong> · <a href='https://github.com/hellraicer/RayCraft' target='_blank' rel='noopener'>RayCraft Slicer</a>",
         "footer-note": "Local processing without network requirements. Optional sync only with explicit consent."
       }
     };
 
+    Object.assign(translations.de, {"nav-license": "Lizenz", "light": "Hell", "dark": "Dunkel", "preview": "Dashboard-Vorschau", "local": "100 % lokal", "pieces": "32 Teile", "br-p": "Das signierte Plugin für RayCraft 0.4.0-beta.10 liest mit deiner Erlaubnis Szenendaten. Der Test unter Windows bestätigte Import und Analyse. Weil beta.10 keine Modellnetze liefert, zeigt RayCraft ein Teilergebnis. Für die vollständige Geometrieprüfung öffnest du die STL in der eigenständigen Werkstatt.", "checks": "Welche Prüfung hilft bei meinem Drucker?", "learn-order": "Bestätige eine umgesetzte Empfehlung. Nach zehn weiteren Drucken vergleicht das Dashboard die Ergebnisse mit den zehn davor. Ab drei getrennten Kontrollen beeinflussen die jüngsten zwölf auswertbaren Vergleiche die Reihenfolge der Hinweise für dieses Gerät und Harz. Die Druckparameter bleiben unverändert.", "example": "Beispieldaten · Drei Verbesserungen nach Haftungsprüfungen. Der Vergleich belegt keine Ursache.", "license-title": "Lizenz des AI-Plugins", "hobby": "Hobby und Bildung", "free": "Private Projekte, Geschenke und nichtkommerzielle Lehre, Forschung und gemeinnützige Arbeit sind kostenlos. Für die Weitergabe gelten die Bedingungen in Abschnitt 4.", "business": "Geschäftliche Nutzung", "agreement": "Für geschäftliche Nutzung ist vorab eine schriftliche Vereinbarung erforderlich. Das gilt auch für einen einzelnen Drucker, Auftragsdruck, interne Prototypen und OEM-Integration.", "contact": "Kontakt auf GitHub", "terms": "Lizenztext (Englisch)", "earlier": "Frühere Lizenzrechte bleiben bestehen. Das zuvor gebaute beta.10-Paket 0.9.46 steht weiterhin unter AGPL-3.0-only. Die neuen Bedingungen gelten für das AI-Plugin ab dem Lizenzwechsel, unabhängig von RayCraft Slicer und dieser Website."});
+    Object.assign(translations.en, {"nav-license": "License", "light": "Light", "dark": "Dark", "preview": "Dashboard preview", "local": "100% local", "pieces": "32 parts", "br-p": "With your permission, the signed plugin for RayCraft 0.4.0-beta.10 reads scene data. Import and analysis were tested on Windows. The result is partial because beta.10 does not provide meshes. Open the STL in the standalone Workshop for full geometry checks.", "checks": "Which check helps on my printer?", "learn-order": "Confirm a recommendation after applying it. After ten more prints the dashboard compares the results with the previous ten. Once three separate checks are available, the latest twelve eligible comparisons help rank recommendations for this device and resin. Print settings stay unchanged.", "example": "Sample data · Three improvements following adhesion checks. The comparison cannot establish cause.", "license-title": "AI plugin license", "hobby": "Hobby and education", "free": "Personal projects, gifts and non-commercial teaching, research and charitable activities are free. Redistribution is subject to section 4.", "business": "Business use", "agreement": "Obtain a written agreement before commercial use, even on one printer. This includes paid printing, internal prototyping and OEM integration.", "contact": "Contact on GitHub", "terms": "License text (English)", "earlier": "Earlier grants remain valid. The existing 0.9.46 beta.10 package remains under AGPL-3.0-only. The new terms apply to the AI plugin from the license change onward, independently of RayCraft Slicer and this website."});
     const images = {
       de: { overview: "docs/overview-de.png", models: "docs/models-de.png", history: "docs/history-de.png" },
       en: { overview: "docs/overview.png", models: "docs/models.png", history: "docs/history.png" }
@@ -637,8 +746,19 @@ cargo run --release --locked --offline --bin learn -- ensemble examples/feedback
       img.replaceWith(box);
     }
 
-    function toggleLanguage() {
-      currentLang = currentLang === 'de' ? 'en' : 'de';
+    let darkPreview=true;
+    function preview(dark) {
+      darkPreview=dark;
+      document.getElementById('img-overview').src=images[currentLang].overview.replace('overview',dark?'overview-night':'overview');
+      document.getElementById('day').setAttribute('aria-pressed',String(!dark));
+      document.getElementById('night').setAttribute('aria-pressed',String(dark));
+    }
+    function toggleLanguage(lang) {
+      currentLang=lang;
+      preview(darkPreview);
+      document.getElementById('priority').src='docs/priority-'+lang+'.png';
+      document.getElementById('priority').alt=translations[lang].checks;
+      document.title='RayCraft AI Plugin · '+translations[lang].preview;
       document.documentElement.lang = currentLang;
       document.getElementById('lang-de').classList.toggle('active', currentLang === 'de');
       document.getElementById('lang-en').classList.toggle('active', currentLang === 'en');
@@ -652,7 +772,7 @@ cargo run --release --locked --offline --bin learn -- ensemble examples/feedback
       document.getElementById('btn-slicer').innerText = translations[currentLang]['btn-slicer'];
       document.getElementById('footer-copy').innerHTML = translations[currentLang]['footer-copy'];
       document.getElementById('footer-note').innerText = translations[currentLang]['footer-note'];
-      ['overview', 'models', 'history'].forEach(k => {
+      ['models', 'history'].forEach(k => {
         const el = document.getElementById('img-' + k);
         if (el && el.tagName === 'IMG') el.src = images[currentLang][k];
       });
