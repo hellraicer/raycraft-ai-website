@@ -180,6 +180,42 @@
       color: var(--text-muted);
     }
 
+    /* Screenshots / Gallery */
+    .shot-hero {
+      margin-bottom: 24px;
+    }
+    .shot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    figure.shot {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    figure.shot img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-bottom: 1px solid var(--border);
+      background: #080b0f;
+    }
+    figure.shot figcaption {
+      padding: 14px 18px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    figure.shot figcaption strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 2px;
+    }
+
     /* Code Blocks */
     .code-grid {
       display: grid;
@@ -257,13 +293,15 @@
     <div class="container nav-inner">
       <div class="brand">
         <span>RayCraft AI Plugin</span>
-        <span class="brand-badge">v0.9.44</span>
+        <span class="brand-badge">v0.9.43</span>
       </div>
       <nav class="nav-links">
         <a href="#features">Funktionen</a>
-        <a href="#workshop">Werkstatt & Dashboard</a>
-        <a href="#cli">CLI-Schnellstart</a>
+        <a href="#screenshots">Galerie</a>
+        <a href="#workshop">Werkstatt</a>
+        <a href="#cli">CLI</a>
         <a href="#profiles">Profile</a>
+        <a href="https://github.com/hellraicer/RayCraft-AI-Plugin" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
   </header>
@@ -278,8 +316,11 @@
           und lernt offline aus echten Druckergebnissen – ganz ohne laufenden Slicer oder Cloud-Zwang.
         </p>
         <div class="btn-group">
-          <a class="btn btn-secondary" href="#cli">
-            Schnellstart (Cargo CLI)
+          <a class="btn btn-primary" href="https://github.com/hellraicer/RayCraft-AI-Plugin" target="_blank" rel="noopener">
+            Auf GitHub ansehen
+          </a>
+          <a class="btn btn-secondary" href="#screenshots">
+            Screenshots ansehen
           </a>
         </div>
       </div>
@@ -349,6 +390,59 @@
               Ab fünf realen Sensor-Messungen kalibriert das Plugin die Simulation per Median-Faktor lokal nach.
             </p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <div class="container">
+        <div class="section-header">
+          <h2>Einblicke in Dashboard & Werkstatt</h2>
+          <p>Ansichten aus dem lokalen Interface mit synthetischen Beispieldaten (<code>docs/</code>).</p>
+        </div>
+
+        <div class="shot-hero">
+          <figure class="shot">
+            <img src="docs/dashboard.png" alt="RayCraft AI Dashboard mit Beispieldaten" loading="lazy" />
+            <figcaption>
+              <strong>Dashboard-Übersicht</strong>
+              Bestätigte Drucke, Erfolgsquote, Fehlerverteilung, Druckhistorie und Lernmodelle auf einen Blick.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="shot-grid">
+          <figure class="shot">
+            <img src="docs/workshop.png" alt="Werkstatt mit synthetischen Daten" loading="lazy" />
+            <figcaption>
+              <strong>Werkstatt</strong>
+              STL-Analyse, automatische Ausrichtung, Profil-Vorlagen und lokales Feedback.
+            </figcaption>
+          </figure>
+
+          <figure class="shot">
+            <img src="docs/preparation.png" alt="Druckvorbereitung mit Schnittansicht" loading="lazy" />
+            <figcaption>
+              <strong>Druckvorbereitung & Schnittansicht</strong>
+              Schichtregler mit farblich markierten Stützen (Gold) und Bohrungen (Rosa).
+            </figcaption>
+          </figure>
+
+          <figure class="shot">
+            <img src="docs/editor.png" alt="Interaktive Bearbeitung eines Modells" loading="lazy" />
+            <figcaption>
+              <strong>Interaktive Bearbeitung</strong>
+              Manuelle Stützen, Bohrungspunkte, Risikofarben sowie Rückgängig/Wiederholen.
+            </figcaption>
+          </figure>
+
+          <figure class="shot">
+            <img src="docs/plate.png" alt="Bauplatte mit vier synthetischen Modellen" loading="lazy" />
+            <figcaption>
+              <strong>Bauplatte (Mehrere Modelle)</strong>
+              Bis zu 32 Teile anordnen, gruppieren und als gemeinsame STL exportieren.
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -481,7 +575,8 @@ cargo run --release --locked --offline --bin learn -- train</code></pre>
   <footer>
     <div class="container">
       <p>
-        RayCraft AI Plugin (v0.9.44) · © 2026 Hellraicer – All Rights Reserved
+        RayCraft AI Plugin (v0.9.43) · Lizenz: <strong>AGPL-3.0-only</strong> ·
+        <a href="https://github.com/hellraicer/RayCraft-AI-Plugin" target="_blank" rel="noopener">GitHub Repository</a>
       </p>
       <p style="margin-top: 6px;">
         Lokale Verarbeitung ohne Netzwerkzwang. Optionale Pilot-Synchronisierung nur nach ausdrücklicher Bestätigung.
