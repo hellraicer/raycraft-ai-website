@@ -1,0 +1,43 @@
+name: Pull from RayCraft-AI-Plugin
+
+on:
+  schedule:
+    - cron: '0 4 * * *' # Täglich automatisch um 04:00 Uhr UTC
+  workflow_dispatch:    # Manuell über den Actions-Tab startbar
+
+permissions:
+  contents: write
+
+jobs:
+  sync-ai:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout raycraft-ai-website
+        uses: actions/checkout@v4
+
+      - name: Checkout RayCraft-AI-Plugin (Quelle)
+        uses: actions/checkout@v4
+        with:
+          repository: hellraicer/RayCraft-AI-Plugin
+          token: ${{ secrets.AI_REPO_TOKEN }}
+          path: source-ai
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Sync version and images
+        run: node scripts/sync-from-ai.mjs
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html docs/
+          if git diff --staged --quiet; then
+            echo "Alles bereits aktuell."
+          else
+            git commit -m "chore: sync version and docs from RayCraft-AI-Plugin"
+            git push
+          fi
