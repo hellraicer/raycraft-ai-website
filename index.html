@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RayCraft AI Plugin — Rust Mesh Analysis & ML for Resin 3D Printing</title>
+  <title>RayCraft AI Plugin — Resin 3D Printing · Mesh Analysis & Offline ML (v0.9.46)</title>
   <style>
     :root {
       --bg: #070a0f;
@@ -14,10 +14,10 @@
       --text: #f1f5f9;
       --text-muted: #94a3b8;
       --accent: #22d3ee;       /* Cyan */
-      --accent-rgb: 34, 211, 238;
       --accent-gold: #fbbf24;  /* Gold */
       --accent-warn: #f97316;  /* Orange */
       --accent-pink: #f472b6;  /* Pink */
+      --accent-green: #34d399; /* Green */
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
@@ -34,7 +34,7 @@
     }
 
     a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
-    a:hover { color: #67e8f9; }
+    a:hover { color: #67e8f9; text-decoration: underline; }
 
     .container {
       max-width: 1200px;
@@ -47,9 +47,9 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(7, 10, 15, 0.8);
+      background: rgba(7, 10, 15, 0.85);
       backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
     .nav-inner {
       display: flex;
@@ -83,16 +83,16 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
     }
     .nav-links {
       display: flex;
-      gap: 24px;
+      gap: 20px;
       font-size: 0.9rem;
       font-weight: 500;
     }
     .nav-links a { color: var(--text-muted); }
-    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
 
     /* Lang Toggle Switch */
     .lang-toggle {
@@ -103,7 +103,6 @@
       border-radius: 999px;
       padding: 3px;
       cursor: pointer;
-      position: relative;
     }
     .lang-btn {
       padding: 4px 12px;
@@ -123,20 +122,19 @@
 
     /* Hero Section */
     .hero {
-      padding: 100px 0 80px;
-      position: relative;
-      background: radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.15), transparent 55%);
+      padding: 96px 0 76px;
+      background: radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.14), transparent 55%);
     }
     .hero-content {
       text-align: center;
-      max-width: 840px;
+      max-width: 820px;
       margin: 0 auto;
     }
     .hero h1 {
-      font-size: clamp(2.5rem, 6vw, 4rem);
-      line-height: 1.1;
+      font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+      line-height: 1.12;
       letter-spacing: -0.03em;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       font-weight: 800;
     }
     .hero h1 span {
@@ -145,37 +143,32 @@
       -webkit-text-fill-color: transparent;
     }
     .hero p {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       color: var(--text-muted);
-      margin-bottom: 36px;
-      line-height: 1.6;
+      margin-bottom: 32px;
     }
     .btn-group {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 50px;
+      gap: 14px;
+      margin-bottom: 48px;
     }
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 14px 28px;
+      padding: 13px 26px;
       border-radius: 10px;
       font-weight: 600;
       font-size: 0.95rem;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: all 0.2s ease;
     }
-    .btn:hover { transform: translateY(-2px); }
+    .btn:hover { transform: translateY(-2px); text-decoration: none; }
     .btn-primary {
       background: var(--accent);
       color: #040910;
-      box-shadow: 0 4px 20px rgba(34, 211, 238, 0.35);
-    }
-    .btn-primary:hover {
-      background: #67e8f9;
-      box-shadow: 0 6px 24px rgba(34, 211, 238, 0.45);
+      box-shadow: 0 4px 20px rgba(34, 211, 238, 0.3);
     }
     .btn-secondary {
       background: rgba(255, 255, 255, 0.05);
@@ -187,62 +180,66 @@
       border-color: var(--border-hover);
     }
 
-    /* Hero Image */
     .hero-img-wrap {
-      max-width: 1000px;
+      max-width: 1040px;
       margin: 0 auto;
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.1);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      background: #05080d;
     }
     .hero-img-wrap img {
       width: 100%;
       height: auto;
       display: block;
     }
+    .hero-caption {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+      font-style: italic;
+    }
 
-    /* Section Styling */
+    /* Sections */
     section {
-      padding: 90px 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      padding: 84px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
     }
     .section-header {
       text-align: center;
-      max-width: 680px;
-      margin: 0 auto 56px;
+      max-width: 700px;
+      margin: 0 auto 48px;
     }
     .section-header h2 {
-      font-size: 2.25rem;
+      font-size: 2.15rem;
       font-weight: 800;
       letter-spacing: -0.02em;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       color: #fff;
     }
     .section-header p {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       color: var(--text-muted);
     }
 
-    /* Features Grid */
+    /* Grid & Cards */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 22px;
     }
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px;
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      position: relative;
-      overflow: hidden;
+      border-radius: 14px;
+      padding: 28px;
+      transition: transform 0.2s, border-color 0.2s;
     }
     .card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(34, 211, 238, 0.4);
-      box-shadow: 0 12px 30px rgba(34, 211, 238, 0.06);
+      transform: translateY(-3px);
+      border-color: rgba(34, 211, 238, 0.35);
     }
     .card-tag {
       display: inline-block;
@@ -250,53 +247,47 @@
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 6px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       font-weight: 600;
       background: rgba(34, 211, 238, 0.08);
       color: var(--accent);
-      border: 1px solid rgba(34, 211, 238, 0.15);
+      border: 1px solid rgba(34, 211, 238, 0.2);
     }
-    .card-tag.gold { background: rgba(251, 191, 36, 0.08); color: var(--accent-gold); border-color: rgba(251, 191, 36, 0.15); }
-    .card-tag.warn { background: rgba(249, 115, 22, 0.08); color: var(--accent-warn); border-color: rgba(249, 115, 22, 0.15); }
-    .card-tag.pink { background: rgba(244, 114, 182, 0.08); color: var(--accent-pink); border-color: rgba(244, 114, 182, 0.15); }
+    .card-tag.gold { background: rgba(251, 191, 36, 0.08); color: var(--accent-gold); border-color: rgba(251, 191, 36, 0.25); }
+    .card-tag.warn { background: rgba(249, 115, 22, 0.08); color: var(--accent-warn); border-color: rgba(249, 115, 22, 0.25); }
+    .card-tag.pink { background: rgba(244, 114, 182, 0.08); color: var(--accent-pink); border-color: rgba(244, 114, 182, 0.25); }
+    .card-tag.green { background: rgba(52, 211, 153, 0.08); color: var(--accent-green); border-color: rgba(52, 211, 153, 0.25); }
 
     .card h3 {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
       margin-bottom: 10px;
       color: #fff;
     }
     .card p {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--text-muted);
-      line-height: 1.55;
     }
 
-    /* Gallery / Screenshot Cards */
-    .shot-hero {
-      margin-bottom: 32px;
-    }
+    /* Gallery / Screenshots */
     .shot-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
-      gap: 28px;
+      gap: 24px;
     }
     figure.shot {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 14px;
       overflow: hidden;
       margin: 0;
       display: flex;
       flex-direction: column;
-      transition: all 0.25s;
+      transition: border-color 0.2s;
     }
-    figure.shot:hover {
-      border-color: rgba(255, 255, 255, 0.15);
-      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
-    }
+    figure.shot:hover { border-color: rgba(255, 255, 255, 0.16); }
     figure.shot img {
       width: 100%;
       height: auto;
@@ -305,12 +296,12 @@
       background: #05080d;
     }
     figure.shot figcaption {
-      padding: 18px 22px;
+      padding: 16px 20px;
     }
     figure.shot figcaption strong {
       color: #fff;
       display: block;
-      font-size: 1.05rem;
+      font-size: 1rem;
       margin-bottom: 4px;
     }
     figure.shot figcaption p {
@@ -319,7 +310,7 @@
       margin: 0;
     }
 
-    /* CLI Schnellstart */
+    /* Code Blocks */
     .code-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
@@ -330,10 +321,9 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 20px;
-      position: relative;
     }
     .code-box .label {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
       margin-bottom: 10px;
       display: block;
@@ -341,33 +331,32 @@
     }
     .code-container {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
-      background: rgba(0, 0, 0, 0.3);
-      padding: 10px 14px;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 12px 14px;
       border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.06);
     }
     .code-container pre {
       margin: 0;
-      overflow-x: auto;
       font-family: var(--font-mono);
       font-size: 0.82rem;
       color: var(--accent);
       white-space: pre-wrap;
-      word-break: break-all;
+      word-break: break-word;
     }
     .copy-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       color: var(--text-muted);
-      padding: 4px 8px;
+      padding: 4px 9px;
       border-radius: 5px;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       cursor: pointer;
       font-weight: 600;
-      transition: all 0.2s;
+      flex-shrink: 0;
     }
     .copy-btn:hover {
       background: var(--accent);
@@ -375,78 +364,41 @@
       border-color: var(--accent);
     }
 
-    /* Callout Alert */
+    /* Callout */
     .callout {
-      background: rgba(249, 115, 22, 0.05);
-      border: 1px solid rgba(249, 115, 22, 0.25);
+      background: rgba(249, 115, 22, 0.06);
+      border: 1px solid rgba(249, 115, 22, 0.28);
       border-radius: 12px;
-      padding: 22px 26px;
-      margin-top: 40px;
+      padding: 20px 24px;
+      margin-top: 32px;
       display: flex;
-      gap: 16px;
+      gap: 14px;
       align-items: flex-start;
     }
-    .callout-icon {
-      font-size: 1.4rem;
-      color: var(--accent-warn);
-      line-height: 1;
-    }
-    .callout-content h4 {
-      color: #ffedd5;
-      font-size: 0.98rem;
-      margin-bottom: 4px;
-      font-weight: 700;
-    }
-    .callout-content p {
-      font-size: 0.9rem;
-      color: #fed7aa;
-      margin: 0;
-    }
-
-    /* Table Styling */
-    .table-wrap {
-      overflow-x: auto;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      margin-top: 24px;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 0.94rem;
-    }
-    th, td {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border);
-    }
-    th {
-      color: #fff;
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.02);
-      font-size: 0.88rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    tr:last-child td { border-bottom: none; }
-    tr:hover td { background: rgba(255, 255, 255, 0.01); }
+    .callout-icon { font-size: 1.3rem; color: var(--accent-warn); line-height: 1.2; }
+    .callout h4 { color: #ffedd5; font-size: 0.96rem; margin-bottom: 4px; }
+    .callout p { font-size: 0.9rem; color: #fed7aa; margin: 0; }
 
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding: 48px 0;
+      padding: 44px 0;
       background: #05080c;
       text-align: center;
       font-size: 0.88rem;
       color: var(--text-muted);
     }
     footer p { margin-bottom: 8px; }
-    footer a { font-weight: 600; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      color: #67e8f9;
+    }
 
     @media (max-width: 768px) {
       .nav-links { display: none; }
-      .hero { padding: 70px 0 50px; }
+      .hero { padding: 64px 0 48px; }
       .shot-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -457,18 +409,18 @@
     <div class="container nav-inner">
       <div class="brand">
         <span>RayCraft AI Plugin</span>
-        <span class="brand-badge">v0.9.43</span>
+        <span class="brand-badge">v0.9.46</span>
       </div>
       <div class="nav-right">
         <nav class="nav-links">
-          <a href="#features" data-i18n="nav-features">Funktionen</a>
-          <a href="#screenshots" data-i18n="nav-gallery">Galerie</a>
+          <a href="#dashboard" data-i18n="nav-dash">Dashboard</a>
           <a href="#workshop" data-i18n="nav-workshop">Werkstatt</a>
-          <a href="#cli" data-i18n="nav-cli">CLI</a>
-          <a href="#profiles" data-i18n="nav-profiles">Profile</a>
+          <a href="#simulation" data-i18n="nav-sim">Simulation</a>
+          <a href="#quickstart" data-i18n="nav-cli">Schnellstart</a>
+          <a href="#learning" data-i18n="nav-ml">Lernen</a>
           <a href="https://github.com/hellraicer/RayCraft" target="_blank" rel="noopener">RayCraft Slicer</a>
         </nav>
-        <div class="lang-toggle" onclick="toggleLanguage()">
+        <div class="lang-toggle" onclick="toggleLanguage()" title="Sprache wechseln / Switch language">
           <button class="lang-btn active" id="lang-de">DE</button>
           <button class="lang-btn" id="lang-en">EN</button>
         </div>
@@ -477,260 +429,225 @@
   </header>
 
   <main>
-    <!-- Hero Section -->
+    <!-- Hero -->
     <section class="hero" style="border-top: none;">
       <div class="container">
         <div class="hero-content">
-          <h1 id="hero-title">Eigenständige <span>Mesh-Analyse & KI</span> für den Resin-Druck</h1>
+          <h1 id="hero-title">Resin-Drucke vorbereiten & <span>aus Ergebnissen lernen</span></h1>
           <p id="hero-desc">
-            RayCraft AI Plugin ist eine schnelle, lokale Rust-Bibliothek mit interaktivem Dashboard.
-            Sie prüft STL-Dateien auf Risiken, schlägt Ausrichtungen, Stützen sowie Ablauföffnungen vor
-            und lernt offline aus echten Druckergebnissen — ganz ohne laufenden Slicer oder Cloud-Zwang.
+            RayCraft AI hilft dir, Resin-Drucke vorzubereiten und aus bestätigten Druckergebnissen zu lernen.
+            Vergleiche Ausrichtungen, prüfe ganze Bauplatten und finde heraus, bei welchen Druckern und Harzen
+            sich Fehler häufen. Deine Druckhistorie bleibt standardmäßig lokal.
           </p>
           <div class="btn-group">
-            <a class="btn btn-primary" href="#screenshots" id="btn-screenshots">Screenshots ansehen</a>
+            <a class="btn btn-primary" href="#workshop" id="btn-workshop">Werkstatt ansehen</a>
             <a class="btn btn-secondary" href="https://github.com/hellraicer/RayCraft" target="_blank" rel="noopener" id="btn-slicer">RayCraft Slicer auf GitHub</a>
           </div>
         </div>
         <div class="hero-img-wrap">
-          <img src="docs/page.jpeg" alt="RayCraft AI Plugin Workspace & SLA 3D Printing Lab" loading="eager" />
+          <img id="img-overview" src="docs/overview-de.png" alt="RayCraft AI Dashboard mit 125 synthetischen Drucken" loading="eager" />
         </div>
+        <p class="hero-caption" data-i18n="demo-caption">Synthetische Beispieldaten · Demo data only</p>
       </div>
     </section>
 
-    <!-- Features Section -->
-    <section id="features">
+    <!-- Dashboard -->
+    <section id="dashboard">
       <div class="container">
         <div class="section-header">
-          <h2 data-i18n="feat-title">Funktionen im Überblick</h2>
-          <p data-i18n="feat-desc">Von der geometrischen Diagnose bis zur kalibrierten Kraftsimulation — alles läuft lokal auf deinem Rechner.</p>
-        </div>
-
-        <div class="grid">
-          <div class="card">
-            <span class="card-tag" data-i18n="tag-mesh">Geometrie & STL</span>
-            <h3 data-i18n="card1-h">Lesende Mesh-Analyse</h3>
-            <p data-i18n="card1-p">Berechnet Begrenzungsboxen, vorzeichenbehaftete Volumina, Kantenfehler, Randzyklen und zusammenhängende Flächengruppen inkl. SHA-256-Prüfsummen und Selbstüberschneidungstest.</p>
-          </div>
-
-          <div class="card">
-            <span class="card-tag" data-i18n="tag-opt">Optimierung</span>
-            <h3 data-i18n="card2-h">26-Richtungen-Ausrichtung</h3>
-            <p data-i18n="card2-p">Vergleicht normierte Ausrichtungen anhand von Überhang, Projektionsfläche und Höhe — mit heuristischen Profilen (balanced, support, peel) und optionalem Druckprofil-Fit.</p>
-          </div>
-
-          <div class="card">
-            <span class="card-tag pink" data-i18n="tag-cav">Hohlräume & Bohrungen</span>
-            <h3 data-i18n="card3-h">Hohllegung & Öffnungen</h3>
-            <p data-i18n="card3-p">Erkennt geschlossene Kammern und mögliche Saugglocken (--cavities), höhlt Modelle gerastert aus (--hollow) und setzt Ablauf- sowie Entlüftungsöffnungen (--openings).</p>
-          </div>
-
-          <div class="card">
-            <span class="card-tag gold" data-i18n="tag-sup">Stützgeometrie</span>
-            <h3 data-i18n="card4-h">Stützen, Stifte & Streben</h3>
-            <p data-i18n="card4-p">Prüft freie Kontaktwege für Zwölfeck-Stützen (light, medium, heavy) samt Kollisionstest gegen das Modell und verbindet nahe Schäfte automatisch mit diagonalen Vierkantstreben.</p>
-          </div>
-
-          <div class="card">
-            <span class="card-tag" data-i18n="tag-ml">Offline ML</span>
-            <h3 data-i18n="card5-h">Lokales Lernen & Ensemble</h3>
-            <p data-i18n="card5-p">Regularisierte logistische Regression lernt aus deiner lokalen Druckhistorie — getrennt nach Drucker, Geräte-ID und Harztyp, inklusive Drift-Erkennung und dynamischen Ensembles.</p>
-          </div>
-
-          <div class="card">
-            <span class="card-tag warn" data-i18n="tag-force">Ab v0.9.43</span>
-            <h3 data-i18n="card6-h">Schichtsimulation & Kraftkalibrierung</h3>
-            <p data-i18n="card6-p">Schätzt Ablösekräfte pro Schicht anhand von Querschnitt, Hubtempo und Kammerfläche. Ab fünf realen Sensor-Messungen kalibriert das Plugin die Simulation per Median-Faktor lokal nach.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Gallery Section -->
-    <section id="screenshots">
-      <div class="container">
-        <div class="section-header">
-          <h2 data-i18n="gal-title">Einblicke in Dashboard & Werkstatt</h2>
-          <p data-i18n="gal-desc">Ansichten aus dem lokalen Interface mit synthetischen Beispieldaten (docs/).</p>
-        </div>
-
-        <div class="shot-hero">
-          <figure class="shot">
-            <img src="docs/dashboard.png" alt="RayCraft AI Dashboard mit Beispieldaten" loading="lazy" />
-            <figcaption>
-              <strong data-i18n="sh-dash-t">Dashboard-Übersicht</strong>
-              <p data-i18n="sh-dash-p">Bestätigte Drucke, Erfolgsquote, Fehlerverteilung, Druckhistorie und Lernmodelle auf einen Blick.</p>
-            </figcaption>
-          </figure>
+          <h2 data-i18n="dash-title">Dashboard starten & Profile vergleichen</h2>
+          <p data-i18n="dash-desc">
+            Mit Rust 1.97.1 und Cargo einmalig die Abhängigkeiten laden, bauen und das lokale Dashboard starten.
+            Unter Windows genügt danach ein Doppelklick auf <code>Dashboard.cmd</code>.
+          </p>
         </div>
 
         <div class="shot-grid">
           <figure class="shot">
-            <img src="docs/workshop.png" alt="Werkstatt mit synthetischen Daten" loading="lazy" />
+            <img id="img-models" src="docs/models-de.png" alt="Drei Geräteprofile im Dashboard" loading="lazy" />
             <figcaption>
-              <strong data-i18n="sh-work-t">Werkstatt</strong>
-              <p data-i18n="sh-work-p">STL-Analyse, automatische Ausrichtung, Profil-Vorlagen und lokales Feedback.</p>
+              <strong data-i18n="models-t">Lernmodelle im Vergleich</strong>
+              <p data-i18n="models-p">Vergleiche Studio-01 (aktives Modell) mit Lab-03 (sammelt noch Beispiele) in der Demo mit 125 synthetischen Drucken.</p>
             </figcaption>
           </figure>
 
           <figure class="shot">
-            <img src="docs/preparation.png" alt="Druckvorbereitung mit Schnittansicht" loading="lazy" />
+            <img id="img-history" src="docs/history-de.png" alt="Druckhistorie mit Ergebnisfilter" loading="lazy" />
             <figcaption>
-              <strong data-i18n="sh-prep-t">Druckvorbereitung & Schnittansicht</strong>
-              <p data-i18n="sh-prep-p">Schichtregler mit farblich markierten Stützen (Gold) und Bohrungen (Rosa).</p>
-            </figcaption>
-          </figure>
-
-          <figure class="shot">
-            <img src="docs/editor.png" alt="Interaktive Bearbeitung eines Modells" loading="lazy" />
-            <figcaption>
-              <strong data-i18n="sh-edit-t">Interaktive Bearbeitung</strong>
-              <p data-i18n="sh-edit-p">Manuelle Stützen, Bohrungspunkte, Risikofarben sowie Rückgängig/Wiederholen.</p>
-            </figcaption>
-          </figure>
-
-          <figure class="shot">
-            <img src="docs/plate.png" alt="Bauplatte mit vier synthetischen Modellen" loading="lazy" />
-            <figcaption>
-              <strong data-i18n="sh-plate-t">Bauplatte (Mehrere Modelle)</strong>
-              <p data-i18n="sh-plate-p">Bis zu 32 Teile anordnen, gruppieren und als gemeinsame STL exportieren.</p>
+              <strong data-i18n="hist-t">Druckhistorie & Filter</strong>
+              <p data-i18n="hist-p">Wähle ein Profil, einen Zeitraum und eine Fehlerart wie mangelnde Haftung, um Häufungen auf einzelnen Geräten zu erkennen.</p>
             </figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- Workshop Section -->
+    <!-- Workshop -->
     <section id="workshop">
       <div class="container">
         <div class="section-header">
-          <h2 data-i18n="ws-title">Lokales Dashboard & Werkstatt</h2>
-          <p data-i18n="ws-desc">Startet rein lokal auf 127.0.0.1 — inklusive Demo-Modus mit 125 synthetischen Drucken, DE/EN-Sprachumschalter und interaktiver 3D-Ansicht.</p>
+          <h2 data-i18n="ws-title">Werkstatt</h2>
+          <p data-i18n="ws-desc">Wechsle zu den lokalen Daten, um Werkstatt oder Bauplatte zu öffnen. Das Dashboard läuft eigenständig ohne gestarteten Slicer.</p>
         </div>
 
-        <div class="grid">
-          <div class="card">
-            <h3 data-i18n="ws-card1-h">Werkstatt (Einzelmodell)</h3>
-            <p data-i18n="ws-card1-p">STLs bis 128 MiB per Drag & Drop laden, Ausrichtung vergleichen, manuelle Stützen und Bohrungen setzen, Risikofarben und Schichtaufbau abspielen sowie als .raycraft-Projekt oder -raycraft.stl exportieren.</p>
-          </div>
-          <div class="card">
-            <h3 data-i18n="ws-card2-h">Bauplatte (Mehrere Modelle)</h3>
-            <p data-i18n="ws-card2-p">Bis zu 32 Modelle gleichzeitig auf einer Bauplatte anordnen, duplizieren, gruppieren und automatisch packen lassen. Rote Rechtecke warnen vor Kollisionen. Export als gemeinsame raycraft-plate.stl oder .rayplate.</p>
+        <div class="shot-grid">
+          <figure class="shot">
+            <img src="docs/editor.png" alt="Modell im Editor" loading="lazy" />
+            <figcaption>
+              <strong data-i18n="ed-t">Modell bearbeiten</strong>
+              <p data-i18n="ed-p">Verschiebe, drehe und skaliere das Modell. Setze Kontakte und Bohrungen. Speichere das Projekt als .raycraft.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot">
+            <img src="docs/preparation.png" alt="Schnitt durch einen Hohlkörper" loading="lazy" />
+            <figcaption>
+              <strong data-i18n="prep-t">Druck vorbereiten</strong>
+              <p data-i18n="prep-p">Vergleiche Drucklagen, sieh dir die Stützen an und prüfe den Hohlkörper Schicht für Schicht.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div style="margin-top: 24px;">
+          <figure class="shot">
+            <img src="docs/plate.png" alt="Bauplatte mit mehreren Teilen" loading="lazy" />
+            <figcaption>
+              <strong data-i18n="plate-t">Bauplatte planen</strong>
+              <p data-i18n="plate-p">Ordne bis zu 32 Teile an, prüfe die Abstände und speichere ein .rayplate-Projekt oder exportiere eine STL.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Simulation & Corrections -->
+    <section id="simulation">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="sim-title">Simulation & Fehlerkorrektur</h2>
+          <p data-i18n="sim-desc">
+            Vergleiche geschätzte Ablösekräfte und simuliere Änderungen an Drucklage, Stützen und Hub vor der Übernahme.
+            Mit eigenen Messwerten lässt sich die Spitzenkraft für Drucker und Harz kalibrieren.
+          </p>
+        </div>
+
+        <div class="shot-grid">
+          <figure class="shot">
+            <img src="docs/corrections.png" alt="Simulation und Fehlerkorrektur" loading="lazy" />
+            <figcaption>
+              <strong data-i18n="corr-t">Variantenvergleich & Korrekturen</strong>
+              <p data-i18n="corr-p">Vergleicht zwölf Varianten ohne trainiertes Modell; türkis markierte Kontakte zeigen zusätzliche Stützen.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot">
+            <img src="docs/physics.png" alt="Vollständige Simulation" loading="lazy" />
+            <figcaption>
+              <strong data-i18n="phys-t">Vollständige Schichtsimulation</strong>
+              <p data-i18n="phys-p">Verlauf der geschätzten Ablösekräfte über die gesamte Bauhöhe zur Prüfung kritischer Schichten.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="callout">
+          <div class="callout-icon">ℹ</div>
+          <div>
+            <h4 data-i18n="bridge-h">Slicer-Anbindung</h4>
+            <p data-i18n="bridge-p">
+              Die Bridge unterstützt im Normalbetrieb Protokoll 2 und die Offline-Wiedergabe. Ein optionaler Modus für Analyseaufträge
+              mit Ergebnisanzeige im Dashboard befindet sich in Entwicklung. Live-Zugriff auf den Slicer und ein installierbares Plugin-Paket stehen noch aus.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CLI Section -->
-    <section id="cli">
+    <!-- Quick Start -->
+    <section id="quickstart">
       <div class="container">
         <div class="section-header">
-          <h2 data-i18n="cli-title">CLI-Schnellstart</h2>
-          <p data-i18n="cli-desc">Alle Befehle laufen offline und deterministisch über Cargo (--release --locked --offline).</p>
+          <h2 data-i18n="qs-title">Schnellstart (Rust 1.97.1 & Cargo)</h2>
+          <p data-i18n="qs-desc">Nach der Einrichtung arbeiten alle Rust-Werkzeuge offline und lassen die Eingabedatei unverändert.</p>
         </div>
 
         <div class="code-grid">
           <div class="code-box">
-            <span class="label" data-i18n="cli1">1. Beide Programme (CLI & Dashboard) bauen</span>
+            <span class="label" data-i18n="qs1-l">1. Abhängigkeiten laden, bauen & Dashboard starten</span>
             <div class="code-container">
-              <pre>cargo build --release --locked --offline --bins</pre>
+              <pre>cargo fetch --locked
+cargo build --release --locked --offline --bins
+cargo run --release --locked --offline --bin dashboard</pre>
               <button class="copy-btn" onclick="copyCode(this)">Copy</button>
             </div>
           </div>
 
           <div class="code-box">
-            <span class="label" data-i18n="cli2">2. Lokales Dashboard oder Demo starten</span>
+            <span class="label" data-i18n="qs2-l">2. STL analysieren, ausrichten & vorbereiten</span>
             <div class="code-container">
-              <pre>cargo run --release --locked --offline --bin dashboard
-cargo run --release --locked --offline --bin dashboard -- --demo</pre>
+              <pre>cargo run --release --locked --offline --bin stl -- modell.stl
+cargo run --release --locked --offline --bin stl -- modell.stl --orient
+cargo run --release --locked --offline --bin stl -- modell.stl --prepare examples/profile.json</pre>
               <button class="copy-btn" onclick="copyCode(this)">Copy</button>
             </div>
           </div>
 
           <div class="code-box">
-            <span class="label" data-i18n="cli3">3. STL analysieren & komplett optimieren</span>
+            <span class="label" data-i18n="qs3-l">3. Driftprüfung ohne neuen Druck</span>
             <div class="code-container">
-              <pre>cargo run --release --locked --offline --bin stl -- modell.stl --optimize examples/profile.json</pre>
+              <pre>cargo run --release --locked --offline --bin learn -- drift examples/feedback-context.json</pre>
               <button class="copy-btn" onclick="copyCode(this)">Copy</button>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="code-box">
-            <span class="label" data-i18n="cli4">4. Hohlräume, Öffnungen & Überschneidungen prüfen</span>
-            <div class="code-container">
-              <pre>cargo run --release --locked --offline --bin stl -- modell.stl --cavities
-cargo run --release --locked --offline --bin stl -- modell.stl --intersections</pre>
-              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-            </div>
+    <!-- Learning -->
+    <section id="learning">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="ml-title">Aus Drucken lernen</h2>
+          <p data-i18n="ml-desc">Lokale Qualitätsprüfung, Drift-Erkennung, Wissenstransfer und dynamisch gewichtete Ensembles.</p>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <span class="card-tag">Drift & Qualitätsprüfung</span>
+            <h3 data-i18n="ml1-h">Driftprüfung & wiederkehrende Bauteile</h3>
+            <p data-i18n="ml1-p">
+              Vergleicht die letzten 10 Drucke mit den vorherigen 20 innerhalb von 180 Tagen. Bei einer Warnung sinkt das Vertrauen in Empfehlungen;
+              ein Vergleich wiederkehrender Bauteile zeigt, ob auch dort die Fehlerquote steigt.
+            </p>
           </div>
 
-          <div class="code-box">
-            <span class="label" data-i18n="cli5">5. Druckergebnis erfassen & Modell trainieren</span>
-            <div class="code-container">
-              <pre>cargo run --release --locked --offline --bin learn -- add .local/druck.json
-cargo run --release --locked --offline --bin learn -- train</pre>
-              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-            </div>
+          <div class="card">
+            <span class="card-tag gold">Geräte-Profile</span>
+            <h3 data-i18n="ml2-h">Getrennte Modelle je Drucker</h3>
+            <p data-i18n="ml2-p">
+              Vergib für baugleiche Drucker eine eigene Kennung (<code>settings.context.deviceId</code>).
+              Jede Kombination aus Gerät, Modell, Harzhersteller und Harztyp erhält ihr eigenes lokales Modell.
+            </p>
           </div>
 
-          <div class="code-box">
-            <span class="label" data-i18n="cli6">6. Kraftkalibrierung abfragen (ab v0.9.43)</span>
-            <div class="code-container">
-              <pre>cargo run --release --locked --offline --bin learn -- force examples/force-query.json</pre>
-              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-            </div>
+          <div class="card">
+            <span class="card-tag green">Transfer & Ensemble</span>
+            <h3 data-i18n="ml3-h">Transfer Learning & Ensembles</h3>
+            <p data-i18n="ml3-p">
+              Mit <code>learn transfer-auto</code> lässt sich ein geprüftes Modell auf einen neuen baugleichen Drucker übertragen.
+              <code>learn ensemble</code> kombiniert zwei oder drei Modelle und passt die Gewichte nach bestätigten Ergebnissen dynamisch an.
+            </p>
           </div>
         </div>
 
         <div class="callout">
           <div class="callout-icon">⚠</div>
-          <div class="callout-content">
-            <h4 data-i18n="callout-h">Wichtiger Hinweis</h4>
-            <p data-i18n="callout-p">Alle geometrischen Bewertungen, Schwellenwerte, KI-Scores und Kraftkalibrierungen sind Heuristiken zur Entscheidungshilfe. Sie stellen keine garantierte Ausfallwahrscheinlichkeit oder automatische Druckfreigabe dar. Prüfe Ergebnisse, Wandstärken, Abläufe und Stützpunkte vor dem Druck immer im Slicer.</p>
+          <div>
+            <h4 data-i18n="disc-h">Hinweis zu Schätzungen & Datenschutz</h4>
+            <p data-i18n="disc-p">
+              Alle Schätzungen müssen an realen Drucken validiert werden und garantieren keinen erfolgreichen Druck.
+              Prüfe Abfluss, Kontakte und einzelne Körper immer im Slicer. Das Teilen gruppierter Ergebnisse erfordert einen separaten, freiwilligen Sync-Client und ausdrückliche Zustimmung.
+            </p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Profiles Section -->
-    <section id="profiles">
-      <div class="container">
-        <div class="section-header">
-          <h2 data-i18n="prof-title">Gewichtung der Ausrichtungsprofile</h2>
-          <p data-i18n="prof-desc">Lineare Heuristik für die geometrische Suche über 26 Richtungen (orientation::search).</p>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th data-i18n="th-profile">Profil</th>
-                <th data-i18n="th-overhang">Überhang / Oberfläche</th>
-                <th data-i18n="th-proj">Projektion / Oberfläche</th>
-                <th data-i18n="th-height">Höhe / größte Kandidatenhöhe</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>balanced</code></td>
-                <td>0,4</td>
-                <td>0,3</td>
-                <td>0,3</td>
-              </tr>
-              <tr>
-                <td><code>support</code></td>
-                <td>0,8</td>
-                <td>0,1</td>
-                <td>0,1</td>
-              </tr>
-              <tr>
-                <td><code>peel</code></td>
-                <td>0,1</td>
-                <td>0,8</td>
-                <td>0,1</td>
-              </tr>
-            </tbody>
-          </table>
         </div>
       </div>
     </section>
@@ -738,146 +655,132 @@ cargo run --release --locked --offline --bin learn -- train</pre>
 
   <footer>
     <div class="container">
-      <p id="footer-copy">© 2026 RayCraft AI Plugin (v0.9.43) · <strong>All Rights Reserved</strong> · <a href="https://github.com/hellraicer/RayCraft" target="_blank" rel="noopener">RayCraft Slicer</a></p>
-      <p id="footer-note">Lokale Verarbeitung ohne Netzwerkzwang. Optionale Pilot-Synchronisierung nur nach ausdrücklicher Bestätigung.</p>
+      <p id="footer-copy">
+        © 2026 RayCraft AI Plugin (v0.9.46) · <strong>All Rights Reserved</strong> ·
+        <a href="https://github.com/hellraicer/RayCraft" target="_blank" rel="noopener">RayCraft Slicer</a>
+      </p>
+      <p id="footer-note">
+        Lokale Verarbeitung ohne Netzwerkzwang. Optionale Synchronisierung nur mit ausdrücklicher Zustimmung.
+      </p>
     </div>
   </footer>
 
   <script>
     const translations = {
       de: {
-        "nav-features": "Funktionen",
-        "nav-gallery": "Galerie",
+        "nav-dash": "Dashboard",
         "nav-workshop": "Werkstatt",
-        "nav-cli": "CLI",
-        "nav-profiles": "Profile",
-        "hero-title": "Eigenständige <span>Mesh-Analyse & KI</span> für den Resin-Druck",
-        "hero-desc": "RayCraft AI Plugin ist eine schnelle, lokale Rust-Bibliothek mit interaktivem Dashboard. Sie prüft STL-Dateien auf Risiken, schlägt Ausrichtungen, Stützen sowie Ablauföffnungen vor und lernt offline aus echten Druckergebnissen — ganz ohne laufenden Slicer oder Cloud-Zwang.",
-        "btn-screenshots": "Screenshots ansehen",
+        "nav-sim": "Simulation",
+        "nav-cli": "Schnellstart",
+        "nav-ml": "Lernen",
+        "hero-title": "Resin-Drucke vorbereiten & <span>aus Ergebnissen lernen</span>",
+        "hero-desc": "RayCraft AI hilft dir, Resin-Drucke vorzubereiten und aus bestätigten Druckergebnissen zu lernen. Vergleiche Ausrichtungen, prüfe ganze Bauplatten und finde heraus, bei welchen Druckern und Harzen sich Fehler häufen. Deine Druckhistorie bleibt standardmäßig lokal.",
+        "btn-workshop": "Werkstatt ansehen",
         "btn-slicer": "RayCraft Slicer auf GitHub",
-        "feat-title": "Funktionen im Überblick",
-        "feat-desc": "Von der geometrischen Diagnose bis zur kalibrierten Kraftsimulation — alles läuft lokal auf deinem Rechner.",
-        "tag-mesh": "Geometrie & STL",
-        "tag-opt": "Optimierung",
-        "tag-cav": "Hohlräume & Bohrungen",
-        "tag-sup": "Stützgeometrie",
-        "tag-ml": "Offline ML",
-        "tag-force": "Ab v0.9.43",
-        "card1-h": "Lesende Mesh-Analyse",
-        "card1-p": "Berechnet Begrenzungsboxen, vorzeichenbehaftete Volumina, Kantenfehler, Randzyklen und zusammenhängende Flächengruppen inkl. SHA-256-Prüfsummen und Selbstüberschneidungstest.",
-        "card2-h": "26-Richtungen-Ausrichtung",
-        "card2-p": "Vergleicht normierte Ausrichtungen anhand von Überhang, Projektionsfläche und Höhe — mit heuristischen Profilen (balanced, support, peel) und optionalem Druckprofil-Fit.",
-        "card3-h": "Hohllegung & Öffnungen",
-        "card3-p": "Erkennt geschlossene Kammern und mögliche Saugglocken (--cavities), höhlt Modelle gerastert aus (--hollow) und setzt Ablauf- sowie Entlüftungsöffnungen (--openings).",
-        "card4-h": "Stützen, Stifte & Streben",
-        "card4-p": "Prüft freie Kontaktwege für Zwölfeck-Stützen (light, medium, heavy) samt Kollisionstest gegen das Modell und verbindet nahe Schäfte automatisch mit diagonalen Vierkantstreben.",
-        "card5-h": "Lokales Lernen & Ensemble",
-        "card5-p": "Regularisierte logistische Regression lernt aus deiner lokalen Druckhistorie — getrennt nach Drucker, Geräte-ID und Harztyp, inklusive Drift-Erkennung und dynamischen Ensembles.",
-        "card6-h": "Schichtsimulation & Kraftkalibrierung",
-        "card6-p": "Schätzt Ablösekräfte pro Schicht anhand von Querschnitt, Hubtempo und Kammerfläche. Ab fünf realen Sensor-Messungen kalibriert das Plugin die Simulation per Median-Faktor lokal nach.",
-        "gal-title": "Einblicke in Dashboard & Werkstatt",
-        "gal-desc": "Ansichten aus dem lokalen Interface mit synthetischen Beispieldaten (docs/).",
-        "sh-dash-t": "Dashboard-Übersicht",
-        "sh-dash-p": "Bestätigte Drucke, Erfolgsquote, Fehlerverteilung, Druckhistorie und Lernmodelle auf einen Blick.",
-        "sh-work-t": "Werkstatt",
-        "sh-work-p": "STL-Analyse, automatische Ausrichtung, Profil-Vorlagen und lokales Feedback.",
-        "sh-prep-t": "Druckvorbereitung & Schnittansicht",
-        "sh-prep-p": "Schichtregler mit farblich markierten Stützen (Gold) und Bohrungen (Rosa).",
-        "sh-edit-t": "Interaktive Bearbeitung",
-        "sh-edit-p": "Manuelle Stützen, Bohrungspunkte, Risikofarben sowie Rückgängig/Wiederholen.",
-        "sh-plate-t": "Bauplatte (Mehrere Modelle)",
-        "sh-plate-p": "Bis zu 32 Teile anordnen, gruppieren und als gemeinsame STL exportieren.",
-        "ws-title": "Lokales Dashboard & Werkstatt",
-        "ws-desc": "Startet rein lokal auf 127.0.0.1 — inklusive Demo-Modus mit 125 synthetischen Drucken, DE/EN-Sprachumschalter und interaktiver 3D-Ansicht.",
-        "ws-card1-h": "Werkstatt (Einzelmodell)",
-        "ws-card1-p": "STLs bis 128 MiB per Drag & Drop laden, Ausrichtung vergleichen, manuelle Stützen und Bohrungen setzen, Risikofarben und Schichtaufbau abspielen sowie als .raycraft-Projekt oder -raycraft.stl exportieren.",
-        "ws-card2-h": "Bauplatte (Mehrere Modelle)",
-        "ws-card2-p": "Bis zu 32 Modelle gleichzeitig auf einer Bauplatte anordnen, duplizieren, gruppieren und automatisch packen lassen. Rote Rechtecke warnen vor Kollisionen. Export als gemeinsame raycraft-plate.stl oder .rayplate.",
-        "cli-title": "CLI-Schnellstart",
-        "cli-desc": "Alle Befehle laufen offline und deterministisch über Cargo (--release --locked --offline).",
-        "cli1": "1. Beide Programme (CLI & Dashboard) bauen",
-        "cli2": "2. Lokales Dashboard oder Demo starten",
-        "cli3": "3. STL analysieren & komplett optimieren",
-        "cli4": "4. Hohlräume, Öffnungen & Überschneidungen prüfen",
-        "cli5": "5. Druckergebnis erfassen & Modell trainieren",
-        "cli6": "6. Kraftkalibrierung abfragen (ab v0.9.43)",
-        "callout-h": "Wichtiger Hinweis",
-        "callout-p": "Alle geometrischen Bewertungen, Schwellenwerte, KI-Scores und Kraftkalibrierungen sind Heuristiken zur Entscheidungshilfe. Sie stellen keine garantierte Ausfallwahrscheinlichkeit oder automatische Druckfreigabe dar. Prüfe Ergebnisse, Wandstärken, Abläufe und Stützpunkte vor dem Druck immer im Slicer.",
-        "prof-title": "Gewichtung der Ausrichtungsprofile",
-        "prof-desc": "Lineare Heuristik für die geometrische Suche über 26 Richtungen (orientation::search).",
-        "th-profile": "Profil",
-        "th-overhang": "Überhang / Oberfläche",
-        "th-proj": "Projektion / Oberfläche",
-        "th-height": "Höhe / größte Kandidatenhöhe",
-        "footer-copy": "© 2026 RayCraft AI Plugin (v0.9.43) · <strong>All Rights Reserved</strong> · <a href='https://github.com/hellraicer/RayCraft' target='_blank' rel='noopener'>RayCraft Slicer</a>",
-        "footer-note": "Lokale Verarbeitung ohne Netzwerkzwang. Optionale Pilot-Synchronisierung nur nach ausdrücklicher Bestätigung."
+        "demo-caption": "Synthetische Beispieldaten · Demo data only",
+        "dash-title": "Dashboard starten & Profile vergleichen",
+        "dash-desc": "Mit Rust 1.97.1 und Cargo einmalig die Abhängigkeiten laden, bauen und das lokale Dashboard starten. Unter Windows genügt danach ein Doppelklick auf <code>Dashboard.cmd</code>.",
+        "models-t": "Lernmodelle im Vergleich",
+        "models-p": "Vergleiche Studio-01 (aktives Modell) mit Lab-03 (sammelt noch Beispiele) in der Demo mit 125 synthetischen Drucken.",
+        "hist-t": "Druckhistorie & Filter",
+        "hist-p": "Wähle ein Profil, einen Zeitraum und eine Fehlerart wie mangelnde Haftung, um Häufungen auf einzelnen Geräten zu erkennen.",
+        "ws-title": "Werkstatt",
+        "ws-desc": "Wechsle zu den lokalen Daten, um Werkstatt oder Bauplatte zu öffnen. Das Dashboard läuft eigenständig ohne gestarteten Slicer.",
+        "ed-t": "Modell bearbeiten",
+        "ed-p": "Verschiebe, drehe und skaliere das Modell. Setze Kontakte und Bohrungen. Speichere das Projekt als .raycraft.",
+        "prep-t": "Druck vorbereiten",
+        "prep-p": "Vergleiche Drucklagen, sieh dir die Stützen an und prüfe den Hohlkörper Schicht für Schicht.",
+        "plate-t": "Bauplatte planen",
+        "plate-p": "Ordne bis zu 32 Teile an, prüfe die Abstände und speichere ein .rayplate-Projekt oder exportiere eine STL.",
+        "sim-title": "Simulation & Fehlerkorrektur",
+        "sim-desc": "Vergleiche geschätzte Ablösekräfte und simuliere Änderungen an Drucklage, Stützen und Hub vor der Übernahme. Mit eigenen Messwerten lässt sich die Spitzenkraft für Drucker und Harz kalibrieren.",
+        "corr-t": "Variantenvergleich & Korrekturen",
+        "corr-p": "Vergleicht zwölf Varianten ohne trainiertes Modell; türkis markierte Kontakte zeigen zusätzliche Stützen.",
+        "phys-t": "Vollständige Schichtsimulation",
+        "phys-p": "Verlauf der geschätzten Ablösekräfte über die gesamte Bauhöhe zur Prüfung kritischer Schichten.",
+        "bridge-h": "Slicer-Anbindung",
+        "bridge-p": "Die Bridge unterstützt im Normalbetrieb Protokoll 2 und die Offline-Wiedergabe. Ein optionaler Modus für Analyseaufträge mit Ergebnisanzeige im Dashboard befindet sich in Entwicklung. Live-Zugriff auf den Slicer und ein installierbares Plugin-Paket stehen noch aus.",
+        "qs-title": "Schnellstart (Rust 1.97.1 & Cargo)",
+        "qs-desc": "Nach der Einrichtung arbeiten alle Rust-Werkzeuge offline und lassen die Eingabedatei unverändert.",
+        "qs1-l": "1. Abhängigkeiten laden, bauen & Dashboard starten",
+        "qs2-l": "2. STL analysieren, ausrichten & vorbereiten",
+        "qs3-l": "3. Driftprüfung ohne neuen Druck",
+        "ml-title": "Aus Drucken lernen",
+        "ml-desc": "Lokale Qualitätsprüfung, Drift-Erkennung, Wissenstransfer und dynamisch gewichtete Ensembles.",
+        "ml1-h": "Driftprüfung & wiederkehrende Bauteile",
+        "ml1-p": "Vergleicht die letzten 10 Drucke mit den vorherigen 20 innerhalb von 180 Tagen. Bei einer Warnung sinkt das Vertrauen in Empfehlungen; ein Vergleich wiederkehrender Bauteile zeigt, ob auch dort die Fehlerquote steigt.",
+        "ml2-h": "Getrennte Modelle je Drucker",
+        "ml2-p": "Vergib für baugleiche Drucker eine eigene Kennung (<code>settings.context.deviceId</code>). Jede Kombination aus Gerät, Modell, Harzhersteller und Harztyp erhält ihr eigenes lokales Modell.",
+        "ml3-h": "Transfer Learning & Ensembles",
+        "ml3-p": "Mit <code>learn transfer-auto</code> lässt sich ein geprüftes Modell auf einen neuen baugleichen Drucker übertragen. <code>learn ensemble</code> kombiniert zwei oder drei Modelle und passt die Gewichte nach bestätigten Ergebnissen dynamisch an.",
+        "disc-h": "Hinweis zu Schätzungen & Datenschutz",
+        "disc-p": "Alle Schätzungen müssen an realen Drucken validiert werden und garantieren keinen erfolgreichen Druck. Prüfe Abfluss, Kontakte und einzelne Körper immer im Slicer. Das Teilen gruppierter Ergebnisse erfordert einen separaten, freiwilligen Sync-Client und ausdrückliche Zustimmung.",
+        "footer-copy": "© 2026 RayCraft AI Plugin (v0.9.46) · <strong>All Rights Reserved</strong> · <a href='https://github.com/hellraicer/RayCraft' target='_blank' rel='noopener'>RayCraft Slicer</a>",
+        "footer-note": "Lokale Verarbeitung ohne Netzwerkzwang. Optionale Synchronisierung nur mit ausdrücklicher Zustimmung."
       },
       en: {
-        "nav-features": "Features",
-        "nav-gallery": "Gallery",
+        "nav-dash": "Dashboard",
         "nav-workshop": "Workshop",
-        "nav-cli": "CLI",
-        "nav-profiles": "Profiles",
-        "hero-title": "Standalone <span>Mesh Analysis & AI</span> for Resin 3D Printing",
-        "hero-desc": "RayCraft AI Plugin is a fast, local Rust library with an interactive dashboard. It checks STL files for risks, suggests orientations, supports, drain holes, and learns offline from real print outcomes — completely without a running slicer or cloud dependency.",
-        "btn-screenshots": "View Screenshots",
+        "nav-sim": "Simulation",
+        "nav-cli": "Quick start",
+        "nav-ml": "Learning",
+        "hero-title": "Prepare resin prints & <span>learn from outcomes</span>",
+        "hero-desc": "RayCraft AI helps you prepare resin prints and learn from confirmed outcomes. Compare orientations, check a full build plate and see how failure patterns change across printers and resins. Your print history stays local by default.",
+        "btn-workshop": "Explore workshop",
         "btn-slicer": "RayCraft Slicer on GitHub",
-        "feat-title": "Features Overview",
-        "feat-desc": "From geometric diagnostics to calibrated peeling force simulation — everything runs locally on your machine.",
-        "tag-mesh": "Geometry & STL",
-        "tag-opt": "Optimization",
-        "tag-cav": "Cavities & Holes",
-        "tag-sup": "Support Geometry",
-        "tag-ml": "Offline ML",
-        "tag-force": "From v0.9.43",
-        "card1-h": "Reading Mesh Analysis",
-        "card1-p": "Calculates bounding boxes, signed volumes, edge faults, boundary cycles, and connected surface groups including SHA-256 checksums and self-intersection tests.",
-        "card2-h": "26-Direction Orientation Search",
-        "card2-p": "Compares normalized orientations based on overhang, projection area, and height — using heuristic profiles (balanced, support, peel) and optional print profile fit.",
-        "card3-h": "Hollowing & Drain Holes",
-        "card3-p": "Detects enclosed cavities and potential suction cups (--cavities), hollows models on a raster (--hollow), and places drain and vent holes (--openings).",
-        "card4-h": "Supports, Pins & Bracing",
-        "card4-p": "Checks clear contact paths for dodecagonal supports (light, medium, heavy) with model collision testing and automatically bridges nearby shafts with diagonal cross-braces.",
-        "card5-h": "Offline ML & Ensemble Learning",
-        "card5-p": "Regularized logistic regression learns from your local print history — segmented by printer, device ID, and resin type, including drift detection and dynamic ensembles.",
-        "card6-h": "Layer Simulation & Force Calibration",
-        "card6-p": "Estimates peel forces per layer based on cross-section, lift speed, and cavity area. Post 5 real sensor measurements, the plugin recalibrates simulation via median factor.",
-        "gal-title": "Dashboard & Workshop Insights",
-        "gal-desc": "Views from the local interface populated with synthetic sample data (docs/).",
-        "sh-dash-t": "Dashboard Overview",
-        "sh-dash-p": "Confirmed prints, success rates, failure distribution, print history, and training models at a glance.",
-        "sh-work-t": "Workshop",
-        "sh-work-p": "STL analysis, automatic orientation, profile templates, and local feedback.",
-        "sh-prep-t": "Print Preparation & Slicing View",
-        "sh-prep-p": "Layer slider with color-coded supports (gold) and drill openings (pink).",
-        "sh-edit-t": "Interactive Editor",
-        "sh-edit-p": "Manual support placement, drill points, risk visualization, and undo/redo.",
-        "sh-plate-t": "Build Plate (Multi-Model)",
-        "sh-plate-p": "Arrange up to 32 models, duplicate, group, and export as a unified STL.",
-        "ws-title": "Local Dashboard & Workshop",
-        "ws-desc": "Runs strictly locally on 127.0.0.1 — includes demo mode with 125 synthetic prints, DE/EN language toggle, and interactive 3D view.",
-        "ws-card1-h": "Workshop (Single Model)",
-        "ws-card1-p": "Drag & drop STLs up to 128 MiB, compare orientations, place manual supports and drain holes, inspect risk colors, and export as .raycraft project or -raycraft.stl.",
-        "ws-card2-h": "Build Plate (Multi-Model)",
-        "ws-card2-p": "Arrange up to 32 models simultaneously, duplicate, group, and pack automatically. Red boxes warn of collisions. Export as unified raycraft-plate.stl or .rayplate.",
-        "cli-title": "CLI Quickstart",
-        "cli-desc": "All commands run offline and deterministically via Cargo (--release --locked --offline).",
-        "cli1": "1. Build both programs (CLI & Dashboard)",
-        "cli2": "2. Launch local dashboard or demo",
-        "cli3": "3. Analyze & fully optimize STL",
-        "cli4": "4. Check cavities, drain holes & self-intersections",
-        "cli5": "5. Record print outcome & train model",
-        "cli6": "6. Query force calibration (v0.9.43+)",
-        "callout-h": "Important Notice",
-        "callout-p": "All geometric evaluations, thresholds, AI scores, and force calibrations are heuristic decision aids. They do not constitute a guaranteed failure probability or automatic print approval. Always inspect results, wall thicknesses, drainage, and supports in your slicer.",
-        "prof-title": "Orientation Profile Weights",
-        "prof-desc": "Linear heuristic for the 26-direction geometric search (orientation::search).",
-        "th-profile": "Profile",
-        "th-overhang": "Overhang / Surface",
-        "th-proj": "Projection / Surface",
-        "th-height": "Height / Max Candidate Height",
-        "footer-copy": "© 2026 RayCraft AI Plugin (v0.9.43) · <strong>All Rights Reserved</strong> · <a href='https://github.com/hellraicer/RayCraft' target='_blank' rel='noopener'>RayCraft Slicer</a>",
-        "footer-note": "Local processing without network requirements. Optional pilot synchronization only upon explicit confirmation."
+        "demo-caption": "Demo data only · Synthetische Beispieldaten",
+        "dash-title": "Start the dashboard & compare profiles",
+        "dash-desc": "Install Rust 1.97.1 with Cargo, fetch locked dependencies once, build the tools and launch the dashboard. On Windows, you can reopen it with <code>Dashboard.cmd</code>.",
+        "models-t": "Compare learned models",
+        "models-p": "Explore 125 synthetic prints in the demo and compare Studio-01 (active model) with Lab-03 (still collecting samples).",
+        "hist-t": "Print history & filters",
+        "hist-p": "Choose a profile, time range and failure type such as adhesion to check whether failures cluster on a specific device.",
+        "ws-title": "Workshop",
+        "ws-desc": "Return to local data to open Workshop or Build plate. The standalone dashboard works without a running slicer.",
+        "ed-t": "Edit a part",
+        "ed-p": "Move, rotate and scale. Place contacts and holes. Save a .raycraft project.",
+        "prep-t": "Prepare a print",
+        "prep-p": "Compare orientations, preview supports and inspect the hollow shell layer by layer.",
+        "plate-t": "Plan a plate",
+        "plate-p": "Arrange up to 32 parts, check clearance and save a .rayplate project or export STL.",
+        "sim-title": "Simulation & corrections",
+        "sim-desc": "Compare estimated release forces and try changes to orientation, supports and lift before applying them. Local observations can calibrate peak force for a printer and resin.",
+        "corr-t": "Variant comparison & corrections",
+        "corr-p": "Compares twelve variants without a trained model; highlighted contacts show proposed extra supports.",
+        "phys-t": "Full layer simulation",
+        "phys-p": "Estimated release force profile across the full build height to spot critical layers.",
+        "bridge-h": "Slicer integration",
+        "bridge-p": "The default bridge supports protocol 2 and offline replay. An opt-in analysis job mode with results in the dashboard is in development. Live slicer access and an installable plugin package are pending.",
+        "qs-title": "Quick start (Rust 1.97.1 & Cargo)",
+        "qs-desc": "After setup, the Rust tools work offline and leave the input file unchanged.",
+        "qs1-l": "1. Fetch dependencies, build & launch dashboard",
+        "qs2-l": "2. Analyze, orient & prepare STL",
+        "qs3-l": "3. Drift check without adding a print",
+        "ml-title": "Learning from prints",
+        "ml-desc": "Local quality checks, drift detection, transfer learning and dynamically weighted ensembles.",
+        "ml1-h": "Drift check & recurring parts",
+        "ml1-p": "Compares the latest 10 prints with the preceding 20 within 180 days. A warning lowers confidence; comparing recurring parts checks whether the same parts show higher failure rates.",
+        "ml2-h": "Separate models per device",
+        "ml2-p": "Set a distinct local <code>settings.context.deviceId</code> for identical printers. Each device, printer model, resin maker and resin type combination gets its own model.",
+        "ml3-h": "Transfer learning & ensembles",
+        "ml3-p": "Use <code>learn transfer-auto</code> to adapt a validated model to a new identical printer. <code>learn ensemble</code> combines two or three models and updates weights from confirmed outcomes.",
+        "disc-h": "Disclaimer & privacy",
+        "disc-p": "Estimates still need validation on real prints and cannot guarantee a successful print. Verify drainage, contacts and shells in your slicer. Sharing grouped results requires a separate, optional sync client and consent.",
+        "footer-copy": "© 2026 RayCraft AI Plugin (v0.9.46) · <strong>All Rights Reserved</strong> · <a href='https://github.com/hellraicer/RayCraft' target='_blank' rel='noopener'>RayCraft Slicer</a>",
+        "footer-note": "Local processing without network requirements. Optional sync only with explicit consent."
+      }
+    };
+
+    const images = {
+      de: {
+        overview: "docs/overview-de.png",
+        models: "docs/models-de.png",
+        history: "docs/history-de.png"
+      },
+      en: {
+        overview: "docs/overview.png",
+        models: "docs/models.png",
+        history: "docs/history.png"
       }
     };
 
@@ -885,27 +788,28 @@ cargo run --release --locked --offline --bin learn -- train</pre>
 
     function toggleLanguage() {
       currentLang = currentLang === 'de' ? 'en' : 'de';
+      document.documentElement.lang = currentLang;
       document.getElementById('lang-de').classList.toggle('active', currentLang === 'de');
       document.getElementById('lang-en').classList.toggle('active', currentLang === 'en');
-      applyTranslations();
-    }
 
-    function applyTranslations() {
-      const elements = document.querySelectorAll('[data-i18n]');
-      elements.forEach(el => {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (translations[currentLang][key]) {
           el.innerHTML = translations[currentLang][key];
         }
       });
 
-      // Special handling for non-data-i18n elements
       document.getElementById('hero-title').innerHTML = translations[currentLang]['hero-title'];
-      document.getElementById('hero-desc').innerText = translations[currentLang]['hero-desc'];
-      document.getElementById('btn-screenshots').innerText = translations[currentLang]['btn-screenshots'];
+      document.getElementById('hero-desc').innerHTML = translations[currentLang]['hero-desc'];
+      document.getElementById('btn-workshop').innerText = translations[currentLang]['btn-workshop'];
       document.getElementById('btn-slicer').innerText = translations[currentLang]['btn-slicer'];
       document.getElementById('footer-copy').innerHTML = translations[currentLang]['footer-copy'];
       document.getElementById('footer-note').innerText = translations[currentLang]['footer-note'];
+
+      // Switch localized screenshots
+      document.getElementById('img-overview').src = images[currentLang].overview;
+      document.getElementById('img-models').src = images[currentLang].models;
+      document.getElementById('img-history').src = images[currentLang].history;
     }
 
     function copyCode(btn) {
