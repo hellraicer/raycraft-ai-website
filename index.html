@@ -3,21 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RayCraft AI Plugin — Rust Mesh-Analyse & KI für Resin-Druck</title>
+  <title>RayCraft AI Plugin — Rust Mesh Analysis & ML for Resin 3D Printing</title>
   <style>
     :root {
-      --bg: #0b0f14;
-      --bg-card: #121821;
-      --bg-code: #080b0f;
+      --bg: #070a0f;
+      --bg-card: #0d131f;
+      --bg-code: #05080d;
       --border: #1e293b;
-      --text: #e2e8f0;
+      --border-hover: #334155;
+      --text: #f1f5f9;
       --text-muted: #94a3b8;
-      --accent: #22d3ee;       /* Türkis */
-      --accent-gold: #f59e0b;  /* Gold für Stützen */
-      --accent-warn: #f97316;  /* Orange für Last/Simulation */
-      --accent-pink: #ec4899;  /* Rosa für Bohrungen */
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --accent: #22d3ee;       /* Cyan */
+      --accent-rgb: 34, 211, 238;
+      --accent-gold: #fbbf24;  /* Gold */
+      --accent-warn: #f97316;  /* Orange */
+      --accent-pink: #f472b6;  /* Pink */
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,561 +30,308 @@
       color: var(--text);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
+    a:hover { color: #67e8f9; }
 
     .container {
-      max-width: 1120px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Header / Nav */
+    /* Header & Navigation */
     header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(11, 15, 20, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      background: rgba(7, 10, 15, 0.8);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }
     .nav-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: 68px;
+      height: 72px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 1.15rem;
-      color: var(--text);
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+    .brand span {
+      background: linear-gradient(135deg, #fff, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
     .brand-badge {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
-      background: rgba(34, 211, 238, 0.12);
+      font-size: 0.72rem;
+      background: rgba(34, 211, 238, 0.1);
       color: var(--accent);
-      border: 1px solid rgba(34, 211, 238, 0.3);
+      border: 1px solid rgba(34, 211, 238, 0.25);
       padding: 2px 8px;
       border-radius: 999px;
+      font-weight: 600;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
     }
     .nav-links {
       display: flex;
       gap: 24px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
+      font-weight: 500;
     }
     .nav-links a { color: var(--text-muted); }
-    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
 
-    /* Hero */
+    /* Lang Toggle Switch */
+    .lang-toggle {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      cursor: pointer;
+      position: relative;
+    }
+    .lang-btn {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #05080d;
+    }
+
+    /* Hero Section */
     .hero {
-      padding: 90px 0 70px;
+      padding: 100px 0 80px;
+      position: relative;
+      background: radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.15), transparent 55%);
+    }
+    .hero-content {
       text-align: center;
-      background: radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.12), transparent 60%);
+      max-width: 840px;
+      margin: 0 auto;
     }
     .hero h1 {
-      font-size: clamp(2.2rem, 5vw, 3.6rem);
-      line-height: 1.15;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      line-height: 1.1;
       letter-spacing: -0.03em;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
+      font-weight: 800;
     }
     .hero h1 span {
-      background: linear-gradient(90deg, var(--accent), #60a5fa);
+      background: linear-gradient(135deg, var(--accent), #38bdf8, #818cf8);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .hero p {
-      max-width: 680px;
-      margin: 0 auto 32px;
-      font-size: 1.12rem;
+      font-size: 1.15rem;
       color: var(--text-muted);
+      margin-bottom: 36px;
+      line-height: 1.6;
     }
     .btn-group {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 16px;
+      margin-bottom: 50px;
     }
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 12px 24px;
-      border-radius: 8px;
+      padding: 14px 28px;
+      border-radius: 10px;
       font-weight: 600;
-      font-size: 0.96rem;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      font-size: 0.95rem;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn:hover { transform: translateY(-2px); }
     .btn-primary {
       background: var(--accent);
-      color: #041016;
+      color: #040910;
+      box-shadow: 0 4px 20px rgba(34, 211, 238, 0.35);
+    }
+    .btn-primary:hover {
+      background: #67e8f9;
+      box-shadow: 0 6px 24px rgba(34, 211, 238, 0.45);
     }
     .btn-secondary {
-      background: var(--bg-card);
+      background: rgba(255, 255, 255, 0.05);
       color: var(--text);
       border: 1px solid var(--border);
     }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--border-hover);
+    }
 
-    /* Sections */
-    section { padding: 72px 0; border-top: 1px solid var(--border); }
+    /* Hero Image */
+    .hero-img-wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    .hero-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Section Styling */
+    section {
+      padding: 90px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+    }
     .section-header {
       text-align: center;
-      max-width: 640px;
-      margin: 0 auto 48px;
+      max-width: 680px;
+      margin: 0 auto 56px;
     }
     .section-header h2 {
-      font-size: 2rem;
+      font-size: 2.25rem;
+      font-weight: 800;
       letter-spacing: -0.02em;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      color: #fff;
     }
-    .section-header p { color: var(--text-muted); }
+    .section-header p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+    }
 
-    /* Grid Cards */
+    /* Features Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
     }
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
+      border-radius: 16px;
+      padding: 32px;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(34, 211, 238, 0.4);
+      box-shadow: 0 12px 30px rgba(34, 211, 238, 0.06);
     }
     .card-tag {
       display: inline-block;
       font-family: var(--font-mono);
       font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 3px 8px;
-      border-radius: 4px;
-      margin-bottom: 12px;
-      background: rgba(34, 211, 238, 0.1);
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 18px;
+      font-weight: 600;
+      background: rgba(34, 211, 238, 0.08);
       color: var(--accent);
+      border: 1px solid rgba(34, 211, 238, 0.15);
     }
-    .card-tag.gold { background: rgba(245, 158, 11, 0.12); color: var(--accent-gold); }
-    .card-tag.warn { background: rgba(249, 115, 22, 0.12); color: var(--accent-warn); }
-    .card-tag.pink { background: rgba(236, 72, 153, 0.12); color: var(--accent-pink); }
+    .card-tag.gold { background: rgba(251, 191, 36, 0.08); color: var(--accent-gold); border-color: rgba(251, 191, 36, 0.15); }
+    .card-tag.warn { background: rgba(249, 115, 22, 0.08); color: var(--accent-warn); border-color: rgba(249, 115, 22, 0.15); }
+    .card-tag.pink { background: rgba(244, 114, 182, 0.08); color: var(--accent-pink); border-color: rgba(244, 114, 182, 0.15); }
 
     .card h3 {
-      font-size: 1.18rem;
-      margin-bottom: 8px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #fff;
     }
     .card p {
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       color: var(--text-muted);
+      line-height: 1.55;
     }
 
-    /* Screenshots / Gallery */
+    /* Gallery / Screenshot Cards */
     .shot-hero {
-      margin-bottom: 24px;
+      margin-bottom: 32px;
     }
     .shot-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 28px;
     }
     figure.shot {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 16px;
       overflow: hidden;
       margin: 0;
       display: flex;
       flex-direction: column;
+      transition: all 0.25s;
+    }
+    figure.shot:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
     }
     figure.shot img {
       width: 100%;
       height: auto;
       display: block;
       border-bottom: 1px solid var(--border);
-      background: #080b0f;
+      background: #05080d;
     }
     figure.shot figcaption {
-      padding: 14px 18px;
-      font-size: 0.9rem;
-      color: var(--text-muted);
+      padding: 18px 22px;
     }
     figure.shot figcaption strong {
-      color: var(--text);
+      color: #fff;
       display: block;
-      margin-bottom: 2px;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+    figure.shot figcaption p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0;
     }
 
-    /* Code Blocks */
+    /* CLI Schnellstart */
     .code-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
       gap: 20px;
     }
     .code-box {
       background: var(--bg-code);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px 20px;
-      overflow-x: auto;
+      border-radius: 12px;
+      padding: 20px;
+      position: relative;
     }
     .code-box .label {
       font-size: 0.8rem;
       color: var(--text-muted);
-      margin-bottom: 8px;
-      display: block;
-    }
-    pre, code {
-      font-family: var(--font-mono);
-      font-size: 0.86rem;
-      color: #a5f3fc;
-    }
-
-    /* Profile Table */
-    .table-wrap {
-      overflow-x: auto;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 0.94rem;
-    }
-    th, td {
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border);
-    }
-    th { color: var(--text-muted); font-weight: 600; background: rgba(255,255,255,0.02); }
-    tr:last-child td { border-bottom: none; }
-
-    /* Callout */
-    .callout {
-      background: rgba(249, 115, 22, 0.08);
-      border: 1px solid rgba(249, 115, 22, 0.3);
-      border-radius: 10px;
-      padding: 20px 24px;
-      margin-top: 32px;
-      font-size: 0.93rem;
-      color: #fed7aa;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 36px 0;
-      text-align: center;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    @media (max-width: 720px) {
-      .nav-links { display: none; }
-      .hero { padding: 64px 0 50px; }
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <div class="container nav-inner">
-      <div class="brand">
-        <span>RayCraft AI Plugin</span>
-        <span class="brand-badge">v0.9.43</span>
-      </div>
-      <nav class="nav-links">
-        <a href="#features">Funktionen</a>
-        <a href="#screenshots">Galerie</a>
-        <a href="#workshop">Werkstatt</a>
-        <a href="#cli">CLI</a>
-        <a href="#profiles">Profile</a>
-        <a href="https://github.com/hellraicer/RayCraft" target="_blank" rel="noopener">RayCraft Slicer</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero" style="border-top: none;">
-      <div class="container">
-        <h1>Eigenständige <span>Mesh-Analyse & KI</span> für den Resin-Druck</h1>
-        <p>
-          RayCraft AI Plugin ist eine schnelle, lokale Rust-Bibliothek mit interaktivem Dashboard.
-          Sie prüft STL-Dateien auf Risiken, schlägt Ausrichtungen, Stützen sowie Ablauföffnungen vor
-          und lernt offline aus echten Druckergebnissen – ganz ohne laufenden Slicer oder Cloud-Zwang.
-        </p>
-        <div class="btn-group">
-          <a class="btn btn-primary" href="#screenshots">
-            Screenshots ansehen
-          </a>
-          <a class="btn btn-secondary" href="https://github.com/hellraicer/RayCraft" target="_blank" rel="noopener">
-            RayCraft Slicer auf GitHub
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section id="features">
-      <div class="container">
-        <div class="section-header">
-          <h2>Funktionen im Überblick</h2>
-          <p>Von der geometrischen Diagnose bis zur kalibrierten Kraftsimulation – alles läuft lokal auf deinem Rechner.</p>
-        </div>
-
-        <div class="grid">
-          <div class="card">
-            <span class="card-tag">Geometrie & STL</span>
-            <h3>Lesende Mesh-Analyse</h3>
-            <p>
-              Berechnet Begrenzungsboxen, vorzeichenbehaftete Volumina, Kantenfehler, Randzyklen und
-              zusammenhängende Flächengruppen inkl. SHA-256-Prüfsummen und Selbstüberschneidungstest.
-            </p>
-          </div>
-
-          <div class="card">
-            <span class="card-tag">Optimierung</span>
-            <h3>26-Richtungen-Ausrichtung</h3>
-            <p>
-              Vergleicht normierte Ausrichtungen anhand von Überhang, Projektionsfläche und Höhe –
-              mit heuristischen Profilen (<code>balanced</code>, <code>support</code>, <code>peel</code>)
-              und optionalem Druckprofil-Fit.
-            </p>
-          </div>
-
-          <div class="card">
-            <span class="card-tag pink">Hohlräume & Bohrungen</span>
-            <h3>Hohllegung & Öffnungen</h3>
-            <p>
-              Erkennt geschlossene Kammern und mögliche Saugglocken (<code>--cavities</code>),
-              höhlt Modelle gerastert aus (<code>--hollow</code>) und setzt Ablauf- sowie Entlüftungsöffnungen
-              (<code>--openings</code>).
-            </p>
-          </div>
-
-          <div class="card">
-            <span class="card-tag gold">Stützgeometrie</span>
-            <h3>Stützen, Kontaktstifte & Streben</h3>
-            <p>
-              Prüft freie Kontaktwege für Zwölfeck-Stützen (light, medium, heavy) samt Kollisionstest
-              gegen das Modell und verbindet nahe Schäfte automatisch mit diagonalen Vierkantstreben.
-            </p>
-          </div>
-
-          <div class="card">
-            <span class="card-tag">Offline ML</span>
-            <h3>Lokales Lernen & Ensemble</h3>
-            <p>
-              Regularisierte logistische Regression lernt aus deiner lokalen Druckhistorie –
-              getrennt nach Drucker, Geräte-ID und Harztyp, inklusive Drift-Erkennung, Wissenstransfer
-              und dynamisch gewichteten Ensembles.
-            </p>
-          </div>
-
-          <div class="card">
-            <span class="card-tag warn">Ab v0.9.43</span>
-            <h3>Schichtsimulation & Kraftkalibrierung</h3>
-            <p>
-              Schätzt Ablösekräfte pro Schicht anhand von Querschnitt, Hubtempo und Kammerfläche.
-              Ab fünf realen Sensor-Messungen kalibriert das Plugin die Simulation per Median-Faktor lokal nach.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="screenshots">
-      <div class="container">
-        <div class="section-header">
-          <h2>Einblicke in Dashboard & Werkstatt</h2>
-          <p>Ansichten aus dem lokalen Interface mit synthetischen Beispieldaten (<code>docs/</code>).</p>
-        </div>
-
-        <div class="shot-hero">
-          <figure class="shot">
-            <img src="docs/dashboard.png" alt="RayCraft AI Dashboard mit Beispieldaten" loading="lazy" />
-            <figcaption>
-              <strong>Dashboard-Übersicht</strong>
-              Bestätigte Drucke, Erfolgsquote, Fehlerverteilung, Druckhistorie und Lernmodelle auf einen Blick.
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="shot-grid">
-          <figure class="shot">
-            <img src="docs/workshop.png" alt="Werkstatt mit synthetischen Daten" loading="lazy" />
-            <figcaption>
-              <strong>Werkstatt</strong>
-              STL-Analyse, automatische Ausrichtung, Profil-Vorlagen und lokales Feedback.
-            </figcaption>
-          </figure>
-
-          <figure class="shot">
-            <img src="docs/preparation.png" alt="Druckvorbereitung mit Schnittansicht" loading="lazy" />
-            <figcaption>
-              <strong>Druckvorbereitung & Schnittansicht</strong>
-              Schichtregler mit farblich markierten Stützen (Gold) und Bohrungen (Rosa).
-            </figcaption>
-          </figure>
-
-          <figure class="shot">
-            <img src="docs/editor.png" alt="Interaktive Bearbeitung eines Modells" loading="lazy" />
-            <figcaption>
-              <strong>Interaktive Bearbeitung</strong>
-              Manuelle Stützen, Bohrungspunkte, Risikofarben sowie Rückgängig/Wiederholen.
-            </figcaption>
-          </figure>
-
-          <figure class="shot">
-            <img src="docs/plate.png" alt="Bauplatte mit vier synthetischen Modellen" loading="lazy" />
-            <figcaption>
-              <strong>Bauplatte (Mehrere Modelle)</strong>
-              Bis zu 32 Teile anordnen, gruppieren und als gemeinsame STL exportieren.
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section id="workshop">
-      <div class="container">
-        <div class="section-header">
-          <h2>Lokales Dashboard & Werkstatt</h2>
-          <p>
-            Startet rein lokal auf <code>127.0.0.1</code> – inklusive Demo-Modus mit 125 synthetischen Drucken,
-            DE/EN-Sprachumschalter und interaktiver 3D-Ansicht.
-          </p>
-        </div>
-
-        <div class="grid">
-          <div class="card">
-            <h3>Werkstatt (Einzelmodell)</h3>
-            <p>
-              STLs bis 128 MiB per Drag & Drop laden, Ausrichtung vergleichen, manuelle Stützen und
-              Bohrungen setzen, Risikofarben und Schichtaufbau abspielen sowie als <code>.raycraft</code>-Projekt
-              oder <code>-raycraft.stl</code> exportieren.
-            </p>
-          </div>
-          <div class="card">
-            <h3>Bauplatte (Mehrere Modelle)</h3>
-            <p>
-              Bis zu 32 Modelle gleichzeitig auf einer Bauplatte anordnen, duplizieren, gruppieren und
-              automatisch packen lassen. Rote Rechtecke warnen vor Kollisionen. Export als gemeinsame
-              <code>raycraft-plate.stl</code> oder <code>.rayplate</code>.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="cli">
-      <div class="container">
-        <div class="section-header">
-          <h2>CLI-Schnellstart</h2>
-          <p>Alle Befehle laufen offline und deterministisch über Cargo (<code>--release --locked --offline</code>).</p>
-        </div>
-
-        <div class="code-grid">
-          <div class="code-box">
-            <span class="label">1. Beide Programme (CLI & Dashboard) bauen</span>
-            <pre><code>cargo build --release --locked --offline --bins</code></pre>
-          </div>
-
-          <div class="code-box">
-            <span class="label">2. Lokales Dashboard oder Demo starten</span>
-            <pre><code>cargo run --release --locked --offline --bin dashboard
-cargo run --release --locked --offline --bin dashboard -- --demo</code></pre>
-          </div>
-
-          <div class="code-box">
-            <span class="label">3. STL analysieren & komplett optimieren</span>
-            <pre><code>cargo run --release --locked --offline --bin stl -- modell.stl --optimize examples/profile.json</code></pre>
-          </div>
-
-          <div class="code-box">
-            <span class="label">4. Hohlräume, Öffnungen & Überschneidungen prüfen</span>
-            <pre><code>cargo run --release --locked --offline --bin stl -- modell.stl --cavities
-cargo run --release --locked --offline --bin stl -- modell.stl --intersections</code></pre>
-          </div>
-
-          <div class="code-box">
-            <span class="label">5. Druckergebnis erfassen & Modell trainieren</span>
-            <pre><code>cargo run --release --locked --offline --bin learn -- add .local/druck.json
-cargo run --release --locked --offline --bin learn -- train</code></pre>
-          </div>
-
-          <div class="code-box">
-            <span class="label">6. Kraftkalibrierung abfragen (ab v0.9.43)</span>
-            <pre><code>cargo run --release --locked --offline --bin learn -- force examples/force-query.json</code></pre>
-          </div>
-        </div>
-
-        <div class="callout">
-          <strong>Wichtiger Hinweis:</strong> Alle geometrischen Bewertungen, Schwellenwerte, KI-Scores und
-          Kraftkalibrierungen sind Heuristiken zur Entscheidungshilfe. Sie stellen keine garantierte
-          Ausfallwahrscheinlichkeit oder automatische Druckfreigabe dar. Prüfe Ergebnisse, Wandstärken,
-          Abläufe und Stützpunkte vor dem Druck immer im Slicer.
-        </div>
-      </div>
-    </section>
-
-    <section id="profiles">
-      <div class="container">
-        <div class="section-header">
-          <h2>Gewichtung der Ausrichtungsprofile</h2>
-          <p>Lineare Heuristik für die geometrische Suche über 26 Richtungen (<code>orientation::search</code>).</p>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Profil</th>
-                <th>Überhang / Oberfläche</th>
-                <th>Projektion / Oberfläche</th>
-                <th>Höhe / größte Kandidatenhöhe</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>balanced</code></td>
-                <td>0,4</td>
-                <td>0,3</td>
-                <td>0,3</td>
-              </tr>
-              <tr>
-                <td><code>support</code></td>
-                <td>0,8</td>
-                <td>0,1</td>
-                <td>0,1</td>
-              </tr>
-              <tr>
-                <td><code>peel</code></td>
-                <td>0,1</td>
-                <td>0,8</td>
-                <td>0,1</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <p>
-        © 2026 RayCraft AI Plugin (v0.9.43) · <strong>All Rights Reserved</strong> ·
-        <a href="https://github.com/hellraicer/RayCraft" target="_blank" rel="noopener">RayCraft Slicer</a>
-      </p>
-      <p style="margin-top: 6px;">
-        Lokale Verarbeitung ohne Netzwerkzwang. Optionale Pilot-Synchronisierung nur nach ausdrücklicher Bestätigung.
-      </p>
-    </div>
-  </footer>
-
-</body>
-</html>
