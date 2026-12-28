@@ -301,7 +301,7 @@
         <a href="#workshop">Werkstatt</a>
         <a href="#cli">CLI</a>
         <a href="#profiles">Profile</a>
-        <a href="https://github.com/hellraicer/RayCraft-AI-Plugin" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/hellraicer/RayCraft" target="_blank" rel="noopener">RayCraft Slicer</a>
       </nav>
     </div>
   </header>
@@ -316,11 +316,11 @@
           und lernt offline aus echten Druckergebnissen – ganz ohne laufenden Slicer oder Cloud-Zwang.
         </p>
         <div class="btn-group">
-          <a class="btn btn-primary" href="https://github.com/hellraicer/RayCraft-AI-Plugin" target="_blank" rel="noopener">
-            Auf GitHub ansehen
-          </a>
-          <a class="btn btn-secondary" href="#screenshots">
+          <a class="btn btn-primary" href="#screenshots">
             Screenshots ansehen
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/hellraicer/RayCraft" target="_blank" rel="noopener">
+            RayCraft Slicer auf GitHub
           </a>
         </div>
       </div>
@@ -506,83 +506,3 @@ cargo run --release --locked --offline --bin dashboard -- --demo</code></pre>
             <span class="label">4. Hohlräume, Öffnungen & Überschneidungen prüfen</span>
             <pre><code>cargo run --release --locked --offline --bin stl -- modell.stl --cavities
 cargo run --release --locked --offline --bin stl -- modell.stl --intersections</code></pre>
-          </div>
-
-          <div class="code-box">
-            <span class="label">5. Druckergebnis erfassen & Modell trainieren</span>
-            <pre><code>cargo run --release --locked --offline --bin learn -- add .local/druck.json
-cargo run --release --locked --offline --bin learn -- train</code></pre>
-          </div>
-
-          <div class="code-box">
-            <span class="label">6. Kraftkalibrierung abfragen (ab v0.9.43)</span>
-            <pre><code>cargo run --release --locked --offline --bin learn -- force examples/force-query.json</code></pre>
-          </div>
-        </div>
-
-        <div class="callout">
-          <strong>Wichtiger Hinweis:</strong> Alle geometrischen Bewertungen, Schwellenwerte, KI-Scores und
-          Kraftkalibrierungen sind Heuristiken zur Entscheidungshilfe. Sie stellen keine garantierte
-          Ausfallwahrscheinlichkeit oder automatische Druckfreigabe dar. Prüfe Ergebnisse, Wandstärken,
-          Abläufe und Stützpunkte vor dem Druck immer im Slicer.
-        </div>
-      </div>
-    </section>
-
-    <section id="profiles">
-      <div class="container">
-        <div class="section-header">
-          <h2>Gewichtung der Ausrichtungsprofile</h2>
-          <p>Lineare Heuristik für die geometrische Suche über 26 Richtungen (<code>orientation::search</code>).</p>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Profil</th>
-                <th>Überhang / Oberfläche</th>
-                <th>Projektion / Oberfläche</th>
-                <th>Höhe / größte Kandidatenhöhe</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>balanced</code></td>
-                <td>0,4</td>
-                <td>0,3</td>
-                <td>0,3</td>
-              </tr>
-              <tr>
-                <td><code>support</code></td>
-                <td>0,8</td>
-                <td>0,1</td>
-                <td>0,1</td>
-              </tr>
-              <tr>
-                <td><code>peel</code></td>
-                <td>0,1</td>
-                <td>0,8</td>
-                <td>0,1</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <p>
-        RayCraft AI Plugin (v0.9.43) · Lizenz: <strong>AGPL-3.0-only</strong> ·
-        <a href="https://github.com/hellraicer/RayCraft-AI-Plugin" target="_blank" rel="noopener">GitHub Repository</a>
-      </p>
-      <p style="margin-top: 6px;">
-        Lokale Verarbeitung ohne Netzwerkzwang. Optionale Pilot-Synchronisierung nur nach ausdrücklicher Bestätigung.
-      </p>
-    </div>
-  </footer>
-
-</body>
-</html>
