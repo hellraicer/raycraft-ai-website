@@ -268,7 +268,7 @@
           <a href="#community" data-i18n="nav-community">Community</a>
           <a href="https://hellraicer.github.io/RayCraft/" target="_blank" rel="noopener">RayCraft</a>
         </nav>
-        <div class="lang-toggle" title="EN / DE">
+        <div class="lang-toggle" title="English / Deutsch" aria-label="English / Deutsch">
           <button class="lang-btn active" id="lang-en" onclick="toggleLanguage('en')">EN</button>
           <button class="lang-btn" id="lang-de" onclick="toggleLanguage('de')">DE</button>
         </div>
@@ -306,7 +306,7 @@
           <button type="button" id="day" aria-pressed="false" onclick="preview(false)" data-i18n="light">Light</button>
           <button type="button" id="night" aria-pressed="true" onclick="preview(true)" data-i18n="dark">Dark</button>
           </div></div>
-          <img id="img-overview" src="docs/overview-night.png" alt="RayCraft AI Plugin dashboard" onerror="handleImgError(this, 'docs/overview.png')" />
+          <img id="img-overview" src="docs/overview-night.png" alt="RayCraft AI Plugin dashboard" data-i18n-alt="al-ov" onerror="handleImgError(this, 'docs/overview.png')" />
           <figcaption>
             <strong data-i18n="ov-t">Dashboard overview (125 synthetic demo prints)</strong>
             <p data-i18n="ov-p">Confirmed prints, success rate, failure categories and active learned models at a glance.</p>
@@ -347,22 +347,22 @@
 
         <div class="steps">
           <div class="step">
-            <span class="step-num">01 · PROFIL</span>
+            <span class="step-num" data-i18n="sn1">01 · PROFILE</span>
             <h4 data-i18n="st1-h">Per device & resin</h4>
             <p data-i18n="st1-p">Separate models per <code>deviceId</code>, printer model, resin maker and resin type.</p>
           </div>
           <div class="step">
-            <span class="step-num">02 · TRAINING</span>
+            <span class="step-num" data-i18n="sn2">02 · TRAINING</span>
             <h4 data-i18n="st2-h">Logistic regression</h4>
             <p data-i18n="st2-p">Learns from 9 base features + optional context (temp, bottom exposure, lift, rotation).</p>
           </div>
           <div class="step">
-            <span class="step-num">03 · PRÜFUNG</span>
+            <span class="step-num" data-i18n="sn3">03 · VALIDATION</span>
             <h4 data-i18n="st3-h">Brier-score gate</h4>
             <p data-i18n="st3-p">A candidate activates only if it beats the rule, failure rate and current model by > 0.005.</p>
           </div>
           <div class="step">
-            <span class="step-num">04 · KONTROLLE</span>
+            <span class="step-num" data-i18n="sn4">04 · MONITORING</span>
             <h4 data-i18n="st4-h">Drift & calibration</h4>
             <p data-i18n="st4-p">Detects degradation over 180 days and adjusts confidence and peak-force estimates.</p>
           </div>
@@ -400,7 +400,7 @@
           </div>
 
           <div class="card">
-            <span class="tag">Optional · Opt-in</span>
+            <span class="tag" data-i18n="tg4">Optional · Opt-in</span>
             <h3 data-i18n="ai6-h">Optional sync client</h3>
             <p data-i18n="ai6-p">Everything stays offline by default. Optionally share grouped, anonymous counters via the separate Node.js 24 client (<code>cloud/sync.mjs</code>) only after explicit confirmation, revocable anytime.</p>
           </div>
@@ -422,17 +422,17 @@
 
         <div class="grid-3" style="margin-bottom: 28px;">
           <div class="card">
-            <span class="tag">Analyse</span>
+            <span class="tag" data-i18n="tg1">Analysis</span>
             <h3 data-i18n="g1-h">Mesh, intersections & walls</h3>
             <p data-i18n="g1-p">Checks bounding boxes, volumes, edge faults, boundary cycles, SHA-256 checksums, self-intersections (<code>--intersections</code>) and short X/Y/Z runs.</p>
           </div>
           <div class="card">
-            <span class="tag pink">Hohllegung</span>
+            <span class="tag pink" data-i18n="tg2">Hollowing</span>
             <h3 data-i18n="g2-h">Cavities, suction cups & holes</h3>
             <p data-i18n="g2-p">Detects enclosed cavities and potential suction cups (<code>--cavities</code>), hollows on a raster (<code>--hollow</code>) and adds drain/vent holes (<code>--openings</code>).</p>
           </div>
           <div class="card">
-            <span class="tag gold">Stützen</span>
+            <span class="tag gold" data-i18n="tg3">Supports</span>
             <h3 data-i18n="g3-h">Dodecagonal supports & braces</h3>
             <p data-i18n="g3-p">Generates light/medium/heavy supports with contact pins, checks model collisions and links nearby shafts ≥ 8 mm tall with diagonal braces.</p>
           </div>
@@ -449,9 +449,9 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td><code>balanced</code></td><td>0,4</td><td>0,3</td><td>0,3</td></tr>
-              <tr><td><code>support</code></td><td>0,8</td><td>0,1</td><td>0,1</td></tr>
-              <tr><td><code>peel</code></td><td>0,1</td><td>0,8</td><td>0,1</td></tr>
+              <tr><td><code>balanced</code></td><td data-num="0.4">0.4</td><td data-num="0.3">0.3</td><td data-num="0.3">0.3</td></tr>
+              <tr><td><code>support</code></td><td data-num="0.8">0.8</td><td data-num="0.1">0.1</td><td data-num="0.1">0.1</td></tr>
+              <tr><td><code>peel</code></td><td data-num="0.1">0.1</td><td data-num="0.8">0.8</td><td data-num="0.1">0.1</td></tr>
             </tbody>
           </table>
         </div>
@@ -468,28 +468,28 @@
 
         <div class="grid-2">
           <figure class="shot">
-            <img id="img-models" src="docs/models.png" alt="Learned models compared" onerror="handleImgError(this, 'docs/models.png')" />
+            <img id="img-models" src="docs/models.png" alt="Learned models compared" data-i18n-alt="al-mod" onerror="handleImgError(this, 'docs/models.png')" />
             <figcaption>
               <strong data-i18n="m-t">Learned models per device</strong>
               <p data-i18n="m-p">Compare Studio-01 (active model) with Lab-03 (still collecting samples).</p>
             </figcaption>
           </figure>
           <figure class="shot">
-            <img id="img-history" src="docs/history.png" alt="Print history" onerror="handleImgError(this, 'docs/history.png')" />
+            <img id="img-history" src="docs/history.png" alt="Print history" data-i18n-alt="al-his" onerror="handleImgError(this, 'docs/history.png')" />
             <figcaption>
               <strong data-i18n="h-t">Print history & filters</strong>
               <p data-i18n="h-p">Filter by profile, time range and failure type (e.g. adhesion).</p>
             </figcaption>
           </figure>
           <figure class="shot">
-            <img src="docs/editor.png" alt="Part in the editor" onerror="handleImgError(this, 'docs/editor.png')" />
+            <img src="docs/editor.png" alt="Part in the editor" data-i18n-alt="al-edit" onerror="handleImgError(this, 'docs/editor.png')" />
             <figcaption>
               <strong data-i18n="e-t">Edit a part (.raycraft)</strong>
               <p data-i18n="e-p">Move, rotate, scale, place manual contacts and drain holes.</p>
             </figcaption>
           </figure>
           <figure class="shot">
-            <img src="docs/preparation.png" alt="Print preparation" onerror="handleImgError(this, 'docs/preparation.png')" />
+            <img src="docs/preparation.png" alt="Print preparation" data-i18n-alt="al-prep" onerror="handleImgError(this, 'docs/preparation.png')" />
             <figcaption>
               <strong data-i18n="p-t">Print preparation & section view</strong>
               <p data-i18n="p-p">Compare orientations, preview supports (gold) and holes (pink) layer by layer.</p>
@@ -498,7 +498,7 @@
         </div>
         <div style="margin-top: 24px;">
           <figure class="shot">
-            <img src="docs/plate.png" alt="Build plate with several parts" onerror="handleImgError(this, 'docs/plate.png')" />
+            <img src="docs/plate.png" alt="Build plate with several parts" data-i18n-alt="al-plate" onerror="handleImgError(this, 'docs/plate.png')" />
             <figcaption>
               <strong data-i18n="pl-t">Plan a build plate (.rayplate / raycraft-plate.stl)</strong>
               <p data-i18n="pl-p">Arrange up to 32 models, duplicate, group, check clearance and export as one STL.</p>
@@ -518,14 +518,14 @@
 
         <div class="grid-2">
           <figure class="shot">
-            <img src="docs/corrections.png" alt="Simulation and corrections" onerror="handleImgError(this, 'docs/corrections.png')" />
+            <img src="docs/corrections.png" alt="Simulation and corrections" data-i18n-alt="al-corr" onerror="handleImgError(this, 'docs/corrections.png')" />
             <figcaption>
               <strong data-i18n="c-t">Variant comparison & corrections</strong>
               <p data-i18n="c-p">Compares twelve variants without a trained model; highlighted contacts show proposed extra supports.</p>
             </figcaption>
           </figure>
           <figure class="shot">
-            <img src="docs/physics.png" alt="Full simulation" onerror="handleImgError(this, 'docs/physics.png')" />
+            <img src="docs/physics.png" alt="Full simulation" data-i18n-alt="al-phys" onerror="handleImgError(this, 'docs/physics.png')" />
             <figcaption>
               <strong data-i18n="ph-t">Full layer simulation</strong>
               <p data-i18n="ph-p">Full release force profile across build height highlighting critical layers.</p>
@@ -558,17 +558,17 @@
               <pre>cargo fetch --locked
 cargo build --release --locked --offline --bins
 cargo run --release --locked --offline --bin dashboard</pre>
-              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+              <button class="copy-btn" onclick="copyCode(this)" data-i18n="copy">Copy</button>
             </div>
           </div>
 
           <div class="code-box">
             <span class="label" data-i18n="c2">2. Inspect, orient & prepare STL</span>
             <div class="code-row">
-              <pre>cargo run --release --locked --offline --bin stl -- modell.stl
-cargo run --release --locked --offline --bin stl -- modell.stl --orient
-cargo run --release --locked --offline --bin stl -- modell.stl --prepare examples/profile.json</pre>
-              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+              <pre data-i18n="c2code">cargo run --release --locked --offline --bin stl -- model.stl
+cargo run --release --locked --offline --bin stl -- model.stl --orient
+cargo run --release --locked --offline --bin stl -- model.stl --prepare examples/profile.json</pre>
+              <button class="copy-btn" onclick="copyCode(this)" data-i18n="copy">Copy</button>
             </div>
           </div>
 
@@ -578,7 +578,7 @@ cargo run --release --locked --offline --bin stl -- modell.stl --prepare example
               <pre>cargo run --release --locked --offline --bin learn -- drift examples/feedback-context.json
 cargo run --release --locked --offline --bin learn -- sources examples/feedback-target.json
 cargo run --release --locked --offline --bin learn -- ensemble examples/feedback-target.json</pre>
-              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+              <button class="copy-btn" onclick="copyCode(this)" data-i18n="copy">Copy</button>
             </div>
           </div>
         </div>
@@ -783,6 +783,10 @@ its use, including lost data, failed prints and damage to equipment.
     Object.assign(translations.en, {"nav-license": "License", "light": "Light", "dark": "Dark", "preview": "Dashboard preview", "local": "100% local", "pieces": "32 parts", "br-p": "With your permission, the signed test package for RayCraft 0.4.0-beta.10 reads scene data. Import and analysis were tested on Windows. The package does not use model meshes yet, so RayCraft shows a partial result. RayCraft provides meshes to plugins from 0.4.0-beta.12; a package that uses them is in progress. Until then, open the STL in the standalone Workshop for full geometry checks.", "checks": "Which check helps on my printer?", "learn-order": "Confirm a recommendation after applying it. After ten more prints the dashboard compares the results with the previous ten. Once three separate checks are available, the latest twelve eligible comparisons help rank recommendations for this device and resin. Print settings stay unchanged.", "example": "Sample data · Three improvements following adhesion checks. The comparison cannot establish cause.", "license-title": "RayCraft AI Plugin license", "hobby": "Hobby and education", "free": "Personal projects, gifts and non-commercial teaching, research and charitable activities are free. Redistribution is subject to section 4.", "business": "Business use", "agreement": "Obtain a written agreement before commercial use, even on one printer. This includes paid printing, internal prototyping and OEM integration.", "contact": "Contact on GitHub", "terms": "License text (English)", "earlier": "Earlier grants remain valid. The existing 0.9.46 beta.10 package remains under AGPL-3.0-only. The new terms apply to the RayCraft AI Plugin from the license change onward, independently of RayCraft Slicer and this website."});
     Object.assign(translations.de, {"nav-status": "Status", "nav-compat": "Kompatibilität", "nav-community": "Community", "btn-rcweb": "RayCraft-Webseite", "status-title": "Stand", "news-title": "Neuigkeiten", "community-title": "Community & Links", "community-desc": "Fragen, Fehlermeldungen und Feedback gern auf Discord.", "lt-part": "Teil", "lt-lic": "Lizenz", "lt-plugin": "RayCraft AI Plugin (aktuelle Revisionen)", "lt-old": "Frühere Revisionen und das bestehende beta.10-Paket 0.9.46", "lt-old-v": "Ursprüngliche Bedingungen (AGPL-3.0-only)", "lt-web": "Diese Webseite", "lt-rc": "Slicer RayCraft, Abhängigkeiten und Material Dritter", "lt-rc-v": "Eigene Lizenzen"});
     Object.assign(translations.en, {"nav-status": "Status", "nav-compat": "Compatibility", "nav-community": "Community", "btn-rcweb": "RayCraft website", "status-title": "Status", "news-title": "News", "community-title": "Community & links", "community-desc": "Questions, bug reports and feedback are welcome on Discord.", "lt-part": "Part", "lt-lic": "License", "lt-plugin": "RayCraft AI Plugin (current revisions)", "lt-old": "Earlier revisions and the existing 0.9.46 beta.10 package", "lt-old-v": "Their original terms (AGPL-3.0-only)", "lt-web": "This website", "lt-rc": "RayCraft slicer, dependencies and third-party material", "lt-rc-v": "Their own licenses"});
+    Object.assign(translations.de, {"sn1":"01 · PROFIL","sn2":"02 · TRAINING","sn3":"03 · PRÜFUNG","sn4":"04 · KONTROLLE","tg1":"Analyse","tg2":"Hohllegung","tg3":"Stützen","tg4":"Optional · Opt-in","copy":"Kopieren","al-ov":"RayCraft AI Plugin Dashboard","al-mod":"Lernmodelle im Vergleich","al-his":"Druckhistorie","al-edit":"Modell im Editor","al-prep":"Druckvorbereitung","al-plate":"Bauplatte mit mehreren Teilen","al-corr":"Simulation und Fehlerkorrektur","al-phys":"Vollständige Simulation","doc-title":"RayCraft AI Plugin — Mesh-Analyse, Simulation & Offline-KI"});
+    Object.assign(translations.en, {"sn1":"01 · PROFILE","sn2":"02 · TRAINING","sn3":"03 · VALIDATION","sn4":"04 · MONITORING","tg1":"Analysis","tg2":"Hollowing","tg3":"Supports","tg4":"Optional · Opt-in","copy":"Copy","al-ov":"RayCraft AI Plugin dashboard","al-mod":"Learned models compared","al-his":"Print history","al-edit":"Part in the editor","al-prep":"Print preparation","al-plate":"Build plate with several parts","al-corr":"Simulation and corrections","al-phys":"Full simulation","doc-title":"RayCraft AI Plugin — Mesh analysis, simulation & offline AI"});
+    translations.de["c2code"] = "cargo run --release --locked --offline --bin stl -- modell.stl\ncargo run --release --locked --offline --bin stl -- modell.stl --orient\ncargo run --release --locked --offline --bin stl -- modell.stl --prepare examples/profile.json";
+    translations.en["c2code"] = "cargo run --release --locked --offline --bin stl -- model.stl\ncargo run --release --locked --offline --bin stl -- model.stl --orient\ncargo run --release --locked --offline --bin stl -- model.stl --prepare examples/profile.json";
     const images = {
       de: { overview: "docs/overview-de.png", models: "docs/models-de.png", history: "docs/history-de.png" },
       en: { overview: "docs/overview.png", models: "docs/models.png", history: "docs/history.png" }
@@ -812,6 +816,10 @@ its use, including lost data, failed prints and damage to equipment.
       document.getElementById('priority').src='docs/priority-'+lang+'.png';
       document.getElementById('priority').alt=translations[lang].checks;
       try { localStorage.setItem('raycraft-ai-lang', lang); } catch (e) {}
+      const ver = document.querySelector('[data-sync="version"]');
+      document.title = translations[lang]['doc-title'] + (ver ? ' (' + ver.textContent + ')' : '');
+      document.querySelectorAll('[data-num]').forEach(el => { el.textContent = lang === 'de' ? el.dataset.num.replace('.', ',') : el.dataset.num; });
+      document.querySelectorAll('[data-i18n-alt]').forEach(el => { const t = translations[lang][el.getAttribute('data-i18n-alt')]; if (t) el.alt = t; });
       document.documentElement.lang = currentLang;
       document.getElementById('lang-de').classList.toggle('active', currentLang === 'de');
       document.getElementById('lang-en').classList.toggle('active', currentLang === 'en');
