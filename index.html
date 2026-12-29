@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RayCraft AI Plugin — Mesh-Analyse, Simulation & Offline-KI (v0.9.46)</title>
+  <title>RayCraft AI Plugin — Mesh analysis, simulation & offline AI (v0.9.46)</title>
+  <meta name="description" content="RayCraft AI Plugin: mesh checks, layer simulation, build-plate planning and local learning for the RayCraft resin slicer." />
   <style>
     :root {
       --bg: #06090e;
@@ -235,6 +236,15 @@
     @media(max-width:940px){.grid-2{grid-template-columns:minmax(0,1fr)}}
     @media(max-width:520px){.brand .badge{display:none}.container{padding-inline:16px}.brand{font-size:1rem}.previewbar{justify-content:center}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+    html[lang="en"] [data-lang="de"], html[lang="de"] [data-lang="en"] { display: none !important; }
+    .status-pill { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(244, 114, 182, 0.12); color: var(--accent-pink); border: 1px solid rgba(244, 114, 182, 0.35); font-weight: 700; font-size: 0.85rem; margin-bottom: 18px; }
+    .news { list-style: none; padding: 0; margin: 0; }
+    .news li { padding: 10px 0; border-bottom: 1px solid var(--border); color: var(--text-muted); font-size: 0.92rem; }
+    .news li:last-child { border-bottom: none; }
+    .news time { color: var(--accent); font-family: monospace; margin-right: 10px; }
+    .link-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 8px 0 20px; }
+    .btn-discord { background: #5865F2; color: #fff; }
+    .note { color: var(--text-muted); margin-top: 16px; font-size: 0.92rem; text-align: center; }
   </style>
 </head>
 <body>
@@ -243,21 +253,24 @@
     <div class="container nav-inner">
       <div class="brand">
         <span>RayCraft AI Plugin</span>
-        <span class="badge">v0.9.46</span>
+        <span class="badge" data-sync="version">v0.9.46</span>
       </div>
       <div class="nav-right">
         <nav class="nav-links">
-          <a href="#license" data-i18n="nav-license">Lizenz</a>
-          <a href="#ai" data-i18n="nav-ai">KI & Lernen</a>
-          <a href="#geometry" data-i18n="nav-geo">Geometrie</a>
-          <a href="#workshop" data-i18n="nav-ws">Werkstatt</a>
+          <a href="#status" data-i18n="nav-status">Status</a>
+          <a href="#compatibility" data-i18n="nav-compat">Compatibility</a>
+          <a href="#ai" data-i18n="nav-ai">AI & Learning</a>
+          <a href="#geometry" data-i18n="nav-geo">Geometry</a>
+          <a href="#workshop" data-i18n="nav-ws">Workshop</a>
           <a href="#simulation" data-i18n="nav-sim">Simulation</a>
           <a href="#cli" data-i18n="nav-cli">CLI</a>
-          <a href="https://github.com/hellraicer/RayCraft" target="_blank" rel="noopener">RayCraft Slicer</a>
+          <a href="#license" data-i18n="nav-license">License</a>
+          <a href="#community" data-i18n="nav-community">Community</a>
+          <a href="https://hellraicer.github.io/RayCraft/" target="_blank" rel="noopener">RayCraft</a>
         </nav>
-        <div class="lang-toggle" title="DE / EN">
-          <button class="lang-btn active" id="lang-de" onclick="toggleLanguage('de')">DE</button>
-          <button class="lang-btn" id="lang-en" onclick="toggleLanguage('en')">EN</button>
+        <div class="lang-toggle" title="EN / DE">
+          <button class="lang-btn active" id="lang-en" onclick="toggleLanguage('en')">EN</button>
+          <button class="lang-btn" id="lang-de" onclick="toggleLanguage('de')">DE</button>
         </div>
       </div>
     </div>
@@ -268,38 +281,59 @@
     <section class="hero" style="border-top: none;">
       <div class="container">
         <div class="hero-content">
-          <h1 id="hero-title">Mesh-Analyse, Simulation & <span>Offline-KI</span> für Resin-Druck</h1>
-          <p id="hero-desc">
-            Eigenständige Rust-Bibliothek (1.97.1) mit lokalem Dashboard, Werkstatt und Bauplatten-Planung.
-            Prüft STLs, simuliert Ablösekräfte und lernt offline aus bestätigten Druckergebnissen –
-            ohne laufenden Slicer oder Cloud-Zwang.
-          </p>
+          <!-- sync:status-pill --><span class="status-pill"><span data-lang="en">Not publicly available yet</span><span data-lang="de">Noch nicht öffentlich verfügbar</span></span><!-- /sync:status-pill -->
+          <h1 id="hero-title">Mesh Analysis, Simulation & <span>Offline AI</span> for Resin Printing</h1>
+          <p id="hero-desc">Standalone Rust library (1.97.1) with a local dashboard, workshop and build-plate planner. Checks STLs, simulates peel forces and learns offline from confirmed outcomes — no running slicer or cloud required.</p>
           <div class="btn-group">
-            <a class="btn btn-secondary" href="#license" data-i18n="nav-license">Lizenz</a>
-            <a class="btn btn-primary" href="#ai" id="btn-ai">KI-Funktionen ansehen</a>
-            <a class="btn btn-secondary" href="https://github.com/hellraicer/RayCraft" target="_blank" rel="noopener" id="btn-slicer">RayCraft Slicer auf GitHub</a>
+            <a class="btn btn-secondary" href="#license" data-i18n="nav-license">License</a>
+            <a class="btn btn-primary" href="#ai" id="btn-ai">Explore AI features</a>
+            <a class="btn btn-secondary" href="https://github.com/hellraicer/RayCraft" target="_blank" rel="noopener" id="btn-slicer">RayCraft Slicer on GitHub</a>
+            <a class="btn btn-secondary" href="https://hellraicer.github.io/RayCraft/" target="_blank" rel="noopener" data-i18n="btn-rcweb">RayCraft website</a>
+            <a class="btn btn-secondary" href="#compatibility" data-i18n="nav-compat">Compatibility</a>
           </div>
         </div>
 
         <div class="stats">
-          <div class="stat"><strong>v0.9.46</strong><span data-i18n="st-ver">Aktuelle Version</span></div>
-          <div class="stat"><strong data-i18n="local">100% lokal</strong><span data-i18n="st-loc">127.0.0.1 · Offline</span></div>
-          <div class="stat"><strong>26</strong><span data-i18n="st-dir">Ausrichtungsrichtungen</span></div>
-          <div class="stat"><strong>128 MiB</strong><span data-i18n="st-stl">Max. STL-Größe</span></div>
-          <div class="stat"><strong data-i18n="pieces">32 Teile</strong><span data-i18n="st-plate">Pro Bauplatte</span></div>
+          <div class="stat"><strong data-sync="version">v0.9.46</strong><span data-i18n="st-ver">Current version</span></div>
+          <div class="stat"><strong data-i18n="local">100% local</strong><span data-i18n="st-loc">127.0.0.1 · Offline</span></div>
+          <div class="stat"><strong>26</strong><span data-i18n="st-dir">Orientation axes</span></div>
+          <div class="stat"><strong>128 MiB</strong><span data-i18n="st-stl">Max STL size</span></div>
+          <div class="stat"><strong data-i18n="pieces">32 parts</strong><span data-i18n="st-plate">Per build plate</span></div>
         </div>
 
         <figure class="shot preview" style="max-width: 1040px; margin: 0 auto;">
-          <div class="previewbar"><span data-i18n="preview">Dashboard-Vorschau</span><div>
-          <button type="button" id="day" aria-pressed="false" onclick="preview(false)" data-i18n="light">Hell</button>
-          <button type="button" id="night" aria-pressed="true" onclick="preview(true)" data-i18n="dark">Dunkel</button>
+          <div class="previewbar"><span data-i18n="preview">Dashboard preview</span><div>
+          <button type="button" id="day" aria-pressed="false" onclick="preview(false)" data-i18n="light">Light</button>
+          <button type="button" id="night" aria-pressed="true" onclick="preview(true)" data-i18n="dark">Dark</button>
           </div></div>
-          <img id="img-overview" src="docs/overview-night-de.png" alt="RayCraft AI Dashboard" onerror="handleImgError(this, 'docs/overview-de.png')" />
+          <img id="img-overview" src="docs/overview-night.png" alt="RayCraft AI Plugin dashboard" onerror="handleImgError(this, 'docs/overview.png')" />
           <figcaption>
-            <strong data-i18n="ov-t">Dashboard-Übersicht (125 synthetische Beispieldrucke)</strong>
-            <p data-i18n="ov-p">Bestätigte Drucke, Erfolgsquote, Fehlerverteilung und aktive Lernmodelle auf einen Blick.</p>
+            <strong data-i18n="ov-t">Dashboard overview (125 synthetic demo prints)</strong>
+            <p data-i18n="ov-p">Confirmed prints, success rate, failure categories and active learned models at a glance.</p>
           </figcaption>
         </figure>
+      </div>
+    </section>
+
+    <!-- Status (synced from RayCraft-AI-Plugin/website) -->
+    <section id="status" class="alt">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="status-title">Status</h2>
+          <!-- sync:status --><p><span class="status-pill"><span data-lang="en">Not publicly available yet</span><span data-lang="de">Noch nicht öffentlich verfügbar</span></span></p><p><span data-lang="en">There is no public download or release yet. A signed test package for RayCraft 0.4.0-beta.10 reads scene data with your permission. Estimates and recommendations still need validation on real prints.</span><span data-lang="de">Es gibt noch keinen öffentlichen Download und kein Release. Ein signiertes Testpaket für RayCraft 0.4.0-beta.10 liest mit deiner Erlaubnis Szenendaten. Schätzungen und Empfehlungen müssen noch an realen Drucken validiert werden.</span></p><!-- /sync:status -->
+        </div>
+        <!-- sync:features --><div class="grid-3"><div class="card"><div data-lang="en"><h3>Local learning</h3><p>A separate local model per device, printer model, resin manufacturer and resin type. Candidates are checked before activation.</p></div><div data-lang="de"><h3>Lokales Lernen</h3><p>Ein eigenes lokales Modell je Gerät, Druckermodell, Harzhersteller und Harztyp. Kandidaten werden vor der Aktivierung geprüft.</p></div></div><div class="card"><div data-lang="en"><h3>Drift and recommendations</h3><p>Compares the latest ten prints with the preceding twenty and suggests checks with a follow-up over the next ten prints.</p></div><div data-lang="de"><h3>Drift und Empfehlungen</h3><p>Vergleicht die letzten zehn Drucke mit den vorherigen zwanzig und schlägt Prüfungen mit Erfolgskontrolle über die nächsten zehn Drucke vor.</p></div></div><div class="card"><div data-lang="en"><h3>Workshop and build plate</h3><p>Edit parts, compare orientations, preview supports and arrange up to 32 parts on one plate.</p></div><div data-lang="de"><h3>Werkstatt und Bauplatte</h3><p>Teile bearbeiten, Drucklagen vergleichen, Stützen ansehen und bis zu 32 Teile auf einer Platte anordnen.</p></div></div><div class="card"><div data-lang="en"><h3>Layer simulation</h3><p>Estimates release forces per layer and compares variants before printing. The estimates cannot guarantee a successful print.</p></div><div data-lang="de"><h3>Schichtsimulation</h3><p>Schätzt Ablösekräfte je Schicht und vergleicht Varianten vor dem Druck. Die Schätzungen garantieren keinen erfolgreichen Druck.</p></div></div></div><!-- /sync:features -->
+        <div class="card" style="margin-top: 28px;">
+          <h3 data-i18n="news-title">News</h3>
+          <!-- sync:news --><ul class="news"><li><time datetime="2026-12-28">2026-12-28</time><span data-lang="en">New non-commercial licence for the plugin. Earlier AGPL grants and the existing beta.10 package remain unaffected.</span><span data-lang="de">Neue nichtkommerzielle Lizenz für das Plugin. Frühere AGPL-Rechte und das bestehende beta.10-Paket bleiben unberührt.</span></li><li><time datetime="2026-12-28">2026-12-28</time><span data-lang="en">Refreshed bilingual dashboard with switchable light and dark appearance.</span><span data-lang="de">Überarbeitetes zweisprachiges Dashboard mit umschaltbarer heller und dunkler Ansicht.</span></li><li><time datetime="2026-12-28">2026-12-28</time><span data-lang="en">Drift recommendations are ranked by earlier follow-ups of the same device and resin profile.</span><span data-lang="de">Drift-Empfehlungen werden anhand früherer Erfolgskontrollen desselben Geräte- und Harzprofils priorisiert.</span></li></ul><!-- /sync:news -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Compatibility (synced) -->
+    <section id="compatibility">
+      <div class="container">
+        <!-- sync:compat --><div class="section-header"><h2><span data-lang="en">Compatibility with RayCraft</span><span data-lang="de">Kompatibilität mit RayCraft</span></h2></div><div class="table-wrap"><table><thead><tr><th><span data-lang="en">RayCraft</span><span data-lang="de">RayCraft</span></th><th><span data-lang="en">Plugin package</span><span data-lang="de">Plugin-Paket</span></th><th><span data-lang="en">Scene</span><span data-lang="de">Szene</span></th><th><span data-lang="en">Model meshes</span><span data-lang="de">Modellnetze</span></th></tr></thead><tbody><tr><td><span data-lang="en">0.4.0-beta.10 or later</span><span data-lang="de">ab 0.4.0-beta.10</span></td><td><span data-lang="en">Signed test package 0.9.46 (tested on beta.10)</span><span data-lang="de">Signiertes Testpaket 0.9.46 (geprüft mit beta.10)</span></td><td><span data-lang="en">Yes, read only</span><span data-lang="de">Ja, nur lesend</span></td><td><span data-lang="en">Not used – partial result</span><span data-lang="de">Nicht genutzt – Teilergebnis</span></td></tr><tr><td><span data-lang="en">0.4.0-beta.12 or later</span><span data-lang="de">ab 0.4.0-beta.12</span></td><td><span data-lang="en">Package with mesh access – in progress</span><span data-lang="de">Paket mit Netzzugriff – in Arbeit</span></td><td><span data-lang="en">Yes</span><span data-lang="de">Ja</span></td><td><span data-lang="en">Provided by RayCraft with a separate permission</span><span data-lang="de">Stellt RayCraft mit eigener Freigabe bereit</span></td></tr></tbody></table></div><p class="note"><span data-lang="en">Current RayCraft beta: 0.4.0-beta.13. Until a package with mesh access is available, open the STL in the standalone Workshop for full geometry checks.</span><span data-lang="de">Aktuelle RayCraft-Beta: 0.4.0-beta.13. Bis ein Paket mit Netzzugriff verfügbar ist, öffnest du die STL für die vollständige Geometrieprüfung in der eigenständigen Werkstatt.</span></p><!-- /sync:compat -->
       </div>
     </section>
 
@@ -307,74 +341,74 @@
     <section id="ai" class="alt">
       <div class="container">
         <div class="section-header">
-          <h2 data-i18n="ai-title">Wie die lokale KI lernt & bewertet</h2>
-          <p data-i18n="ai-desc">Keine Blackbox-Cloud: Alle Modelle werden lokal auf deiner bestätigten Druckhistorie (<code>.local/learning/history.json</code>) trainiert, geprüft und bei Verschlechterung zurückgerollt.</p>
+          <h2 data-i18n="ai-title">How the local AI learns & evaluates</h2>
+          <p data-i18n="ai-desc">No black-box cloud: all models are trained locally on your confirmed history (<code>.local/learning/history.json</code>), validated before activation and reversible via rollback.</p>
         </div>
 
         <div class="steps">
           <div class="step">
             <span class="step-num">01 · PROFIL</span>
-            <h4 data-i18n="st1-h">Getrennt je Gerät & Harz</h4>
-            <p data-i18n="st1-p">Eigene Modelle pro <code>deviceId</code>, Druckermodell, Harzhersteller und Harztyp.</p>
+            <h4 data-i18n="st1-h">Per device & resin</h4>
+            <p data-i18n="st1-p">Separate models per <code>deviceId</code>, printer model, resin maker and resin type.</p>
           </div>
           <div class="step">
             <span class="step-num">02 · TRAINING</span>
-            <h4 data-i18n="st2-h">Logistische Regression</h4>
-            <p data-i18n="st2-p">Lernt aus 9 Basismerkmalen + optionalen Kontextdaten (Temperatur, Bodenbelichtung, Hub, Rotation).</p>
+            <h4 data-i18n="st2-h">Logistic regression</h4>
+            <p data-i18n="st2-p">Learns from 9 base features + optional context (temp, bottom exposure, lift, rotation).</p>
           </div>
           <div class="step">
             <span class="step-num">03 · PRÜFUNG</span>
-            <h4 data-i18n="st3-h">Brier-Score-Gate</h4>
-            <p data-i18n="st3-p">Ein neues Modell wird erst aktiv, wenn es Regel, Fehlerquote und Vorgänger um > 0,005 unterbietet.</p>
+            <h4 data-i18n="st3-h">Brier-score gate</h4>
+            <p data-i18n="st3-p">A candidate activates only if it beats the rule, failure rate and current model by > 0.005.</p>
           </div>
           <div class="step">
             <span class="step-num">04 · KONTROLLE</span>
-            <h4 data-i18n="st4-h">Drift & Kalibrierung</h4>
-            <p data-i18n="st4-p">Erkennt Verschlechterungen über 180 Tage und passt Vertrauen sowie Spitzenkräfte automatisch nach.</p>
+            <h4 data-i18n="st4-h">Drift & calibration</h4>
+            <p data-i18n="st4-p">Detects degradation over 180 days and adjusts confidence and peak-force estimates.</p>
           </div>
         </div>
 
         <div class="grid-3">
           <div class="card">
             <span class="tag">v0.9.12 – 0.9.14</span>
-            <h3 data-i18n="ai1-h">Lokales Nachtraining & Rollback</h3>
-            <p data-i18n="ai1-p">Ab 20 Drucken (5 Erfolge / 5 Fehler) startfähig; ab 30 Drucken prüft <code>learn add</code> alle 10 Einträge automatisch neue Kandidaten auf zeitlich späteren, ungesehenen Modellgruppen. Mit <code>learn rollback</code> jederzeit umkehrbar.</p>
+            <h3 data-i18n="ai1-h">Local retraining & rollback</h3>
+            <p data-i18n="ai1-p">Ready from 20 prints (5 pass / 5 fail); from 30 prints <code>learn add</code> automatically tests candidates every 10 entries on later unseen model groups. Reversible anytime via <code>learn rollback</code>.</p>
           </div>
 
           <div class="card">
             <span class="tag warn">v0.9.28 – 0.9.30</span>
-            <h3 data-i18n="ai2-h">Drift-Erkennung & adaptive Anpassung</h3>
-            <p data-i18n="ai2-p">Vergleicht die letzten 10 Drucke mit den vorherigen 20 innerhalb von 180 Tagen – inklusive Vergleich wiederkehrender Bauteile. Bei Alarm wird ein zweites Modell getestet, das die letzten 10 Drucke dreifach gewichtet.</p>
+            <h3 data-i18n="ai2-h">Drift detection & adaptive model</h3>
+            <p data-i18n="ai2-p">Compares the last 10 prints with the prior 20 within 180 days — including recurring parts. On warning, tests a second model weighting the latest 10 prints 3×.</p>
           </div>
 
           <div class="card">
             <span class="tag green">v0.9.33 – 0.9.36</span>
-            <h3 data-i18n="ai3-h">Wissenstransfer & Ensemble Learning</h3>
-            <p data-i18n="ai3-p"><code>transfer-auto</code> überträgt ein geprüftes Modell auf einen neuen baugleichen Drucker (10 Trainings- + 10 Testdrucke). <code>ensemble</code> kombiniert 2–3 Quellen und passt die Gewichte nach bestätigten Prognosen dynamisch an.</p>
+            <h3 data-i18n="ai3-h">Transfer learning & ensembles</h3>
+            <p data-i18n="ai3-p"><code>transfer-auto</code> adapts a validated model to a new identical printer (10 train + 10 test prints). <code>ensemble</code> combines 2–3 models and updates weights dynamically from confirmed forecasts.</p>
           </div>
 
           <div class="card">
             <span class="tag pink">v0.9.20 – 0.9.27</span>
-            <h3 data-i18n="ai4-h">Fehldruck-Diagnose & Vorschläge</h3>
-            <p data-i18n="ai4-p">Vergleicht jeden Fehldruck mit dem letzten Erfolg derselben Modellgruppe und sucht historische Muster (ab 15 Prozentpunkten Abstand). Vorschläge zu Belichtung, Schichthöhe und Hubtempo werden mit Vertrauensstufen (hoch / mittel / niedrig) bewertet.</p>
+            <h3 data-i18n="ai4-h">Failure diagnosis & suggestions</h3>
+            <p data-i18n="ai4-p">Compares each failure with the last success of the same group and finds historical patterns (≥ 15 percentage points). Exposure, layer and lift suggestions carry confidence levels (high / medium / low).</p>
           </div>
 
           <div class="card">
             <span class="tag gold">v0.9.43+</span>
-            <h3 data-i18n="ai5-h">Lokale Kraftkalibrierung</h3>
-            <p data-i18n="ai5-p">Ab fünf realen Sensor-Messungen (<code>measuredN</code>) multipliziert der Median der gemessenen/simulierten Kraftverhältnisse die Simulation. Zeigt ein empirisches Streuband und schlägt ab 3 Erfolgen / 3 Fehlern eine statistische Lastschwelle vor.</p>
+            <h3 data-i18n="ai5-h">Local force calibration</h3>
+            <p data-i18n="ai5-p">From 5 real sensor measurements (<code>measuredN</code>), the median measured/simulated ratio rescales the simulation. Displays an empirical band and a statistical threshold from 3 pass / 3 fail.</p>
           </div>
 
           <div class="card">
             <span class="tag">Optional · Opt-in</span>
-            <h3 data-i18n="ai6-h">Freiwilliger Sync-Client</h3>
-            <p data-i18n="ai6-p">Standardmäßig bleibt alles offline. Wer möchte, kann über den separaten Node.js-24-Client (<code>cloud/sync.mjs</code>) gruppierte, anonyme Zähler erst nach ausdrücklicher Bestätigung (<code>SENDEN</code> / <code>LERNEN</code>) teilen und jederzeit widerrufen.</p>
+            <h3 data-i18n="ai6-h">Optional sync client</h3>
+            <p data-i18n="ai6-p">Everything stays offline by default. Optionally share grouped, anonymous counters via the separate Node.js 24 client (<code>cloud/sync.mjs</code>) only after explicit confirmation, revocable anytime.</p>
           </div>
         </div>
-      <div class="grid-2 learn-row"><div><h2 data-i18n="checks">Welche Prüfung hilft bei meinem Drucker?</h2>
-<p data-i18n="learn-order">Bestätige eine umgesetzte Empfehlung. Nach zehn weiteren Drucken vergleicht das Dashboard die Ergebnisse mit den zehn davor. Ab drei getrennten Kontrollen beeinflussen die jüngsten zwölf auswertbaren Vergleiche die Reihenfolge der Hinweise für dieses Gerät und Harz. Die Druckparameter bleiben unverändert.</p></div>
-<figure class="shot"><img id="priority" loading="lazy" src="docs/priority-de.png" alt="RayCraft AI · Priorität"/>
-<figcaption><p data-i18n="example">Beispieldaten · Drei Verbesserungen nach Haftungsprüfungen. Der Vergleich belegt keine Ursache.</p></figcaption></figure></div>
+      <div class="grid-2 learn-row"><div><h2 data-i18n="checks">Which check helps on my printer?</h2>
+<p data-i18n="learn-order">Confirm a recommendation after applying it. After ten more prints the dashboard compares the results with the previous ten. Once three separate checks are available, the latest twelve eligible comparisons help rank recommendations for this device and resin. Print settings stay unchanged.</p></div>
+<figure class="shot"><img id="priority" loading="lazy" src="docs/priority-en.png" alt="RayCraft AI Plugin · priorities"/>
+<figcaption><p data-i18n="example">Sample data · Three improvements following adhesion checks. The comparison cannot establish cause.</p></figcaption></figure></div>
 </div>
     </section>
 
@@ -382,25 +416,25 @@
     <section id="geometry">
       <div class="container">
         <div class="section-header">
-          <h2 data-i18n="geo-title">Geometrie, Stützen & Ausrichtungsprofile</h2>
-          <p data-i18n="geo-desc">Deterministische Analyse auf der STL ohne Reparaturzwang oder Änderung der Ausgangsdatei.</p>
+          <h2 data-i18n="geo-title">Geometry, supports & orientation profiles</h2>
+          <p data-i18n="geo-desc">Deterministic STL analysis without forcing repairs or modifying the input file.</p>
         </div>
 
         <div class="grid-3" style="margin-bottom: 28px;">
           <div class="card">
             <span class="tag">Analyse</span>
-            <h3 data-i18n="g1-h">Mesh, Überschneidungen & Wände</h3>
-            <p data-i18n="g1-p">Prüft Begrenzungsboxen, Volumina, Kantenfehler, Randzyklen, SHA-256-Prüfsummen, Selbstüberschneidungen (<code>--intersections</code>) und kurze Materialstrecken auf X/Y/Z.</p>
+            <h3 data-i18n="g1-h">Mesh, intersections & walls</h3>
+            <p data-i18n="g1-p">Checks bounding boxes, volumes, edge faults, boundary cycles, SHA-256 checksums, self-intersections (<code>--intersections</code>) and short X/Y/Z runs.</p>
           </div>
           <div class="card">
             <span class="tag pink">Hohllegung</span>
-            <h3 data-i18n="g2-h">Kammern, Saugglocken & Öffnungen</h3>
-            <p data-i18n="g2-p">Findet eingeschlossene Hohlräume und mögliche Saugglocken (<code>--cavities</code>), höhlt Modelle gerastert aus (<code>--hollow</code>) und setzt Ablauf- sowie Entlüftungsbohrungen (<code>--openings</code>).</p>
+            <h3 data-i18n="g2-h">Cavities, suction cups & holes</h3>
+            <p data-i18n="g2-p">Detects enclosed cavities and potential suction cups (<code>--cavities</code>), hollows on a raster (<code>--hollow</code>) and adds drain/vent holes (<code>--openings</code>).</p>
           </div>
           <div class="card">
             <span class="tag gold">Stützen</span>
-            <h3 data-i18n="g3-h">Zwölfeck-Stützen & Streben</h3>
-            <p data-i18n="g3-p">Generiert geprüfte light/medium/heavy-Stützen mit Kontaktstift, prüft Körperkollisionen gegen das Modell und verbindet nahe Schäfte ab 8 mm Höhe mit diagonalen Vierkantstreben.</p>
+            <h3 data-i18n="g3-h">Dodecagonal supports & braces</h3>
+            <p data-i18n="g3-p">Generates light/medium/heavy supports with contact pins, checks model collisions and links nearby shafts ≥ 8 mm tall with diagonal braces.</p>
           </div>
         </div>
 
@@ -408,10 +442,10 @@
           <table>
             <thead>
               <tr>
-                <th data-i18n="th-prof">Ausrichtungsprofil</th>
-                <th data-i18n="th-ov">Überhang / Oberfläche</th>
-                <th data-i18n="th-pr">Projektion / Oberfläche</th>
-                <th data-i18n="th-ht">Höhe / max. Kandidatenhöhe</th>
+                <th data-i18n="th-prof">Orientation profile</th>
+                <th data-i18n="th-ov">Overhang / Surface</th>
+                <th data-i18n="th-pr">Projection / Surface</th>
+                <th data-i18n="th-ht">Height / max candidate height</th>
               </tr>
             </thead>
             <tbody>
@@ -428,46 +462,46 @@
     <section id="workshop" class="alt">
       <div class="container">
         <div class="section-header">
-          <h2 data-i18n="ws-title">Dashboard, Werkstatt & Bauplatte</h2>
-          <p data-i18n="ws-desc">Ansichten aus dem lokalen Interface mit synthetischen Beispieldaten (<code>docs/</code>).</p>
+          <h2 data-i18n="ws-title">Dashboard, workshop & build plate</h2>
+          <p data-i18n="ws-desc">Views from the local interface populated with synthetic sample data (<code>docs/</code>).</p>
         </div>
 
         <div class="grid-2">
           <figure class="shot">
-            <img id="img-models" src="docs/models-de.png" alt="Lernmodelle im Vergleich" onerror="handleImgError(this, 'docs/models-de.png')" />
+            <img id="img-models" src="docs/models.png" alt="Learned models compared" onerror="handleImgError(this, 'docs/models.png')" />
             <figcaption>
-              <strong data-i18n="m-t">Lernmodelle je Gerät</strong>
-              <p data-i18n="m-p">Vergleicht Studio-01 (aktives Modell) mit Lab-03 (sammelt noch Beispiele).</p>
+              <strong data-i18n="m-t">Learned models per device</strong>
+              <p data-i18n="m-p">Compare Studio-01 (active model) with Lab-03 (still collecting samples).</p>
             </figcaption>
           </figure>
           <figure class="shot">
-            <img id="img-history" src="docs/history-de.png" alt="Druckhistorie" onerror="handleImgError(this, 'docs/history-de.png')" />
+            <img id="img-history" src="docs/history.png" alt="Print history" onerror="handleImgError(this, 'docs/history.png')" />
             <figcaption>
-              <strong data-i18n="h-t">Druckhistorie & Fehlerfilter</strong>
-              <p data-i18n="h-p">Filtere nach Profil, Zeitraum und Fehlerart (z. B. mangelnde Haftung).</p>
+              <strong data-i18n="h-t">Print history & filters</strong>
+              <p data-i18n="h-p">Filter by profile, time range and failure type (e.g. adhesion).</p>
             </figcaption>
           </figure>
           <figure class="shot">
-            <img src="docs/editor.png" alt="Modell im Editor" onerror="handleImgError(this, 'docs/editor.png')" />
+            <img src="docs/editor.png" alt="Part in the editor" onerror="handleImgError(this, 'docs/editor.png')" />
             <figcaption>
-              <strong data-i18n="e-t">Modell bearbeiten (.raycraft)</strong>
-              <p data-i18n="e-p">Verschieben, drehen, skalieren, manuelle Kontakte und Bohrungen setzen.</p>
+              <strong data-i18n="e-t">Edit a part (.raycraft)</strong>
+              <p data-i18n="e-p">Move, rotate, scale, place manual contacts and drain holes.</p>
             </figcaption>
           </figure>
           <figure class="shot">
-            <img src="docs/preparation.png" alt="Druckvorbereitung" onerror="handleImgError(this, 'docs/preparation.png')" />
+            <img src="docs/preparation.png" alt="Print preparation" onerror="handleImgError(this, 'docs/preparation.png')" />
             <figcaption>
-              <strong data-i18n="p-t">Druckvorbereitung & Schnittansicht</strong>
-              <p data-i18n="p-p">Drucklagen vergleichen, Stützen (Gold) und Bohrungen (Rosa) Schicht für Schicht prüfen.</p>
+              <strong data-i18n="p-t">Print preparation & section view</strong>
+              <p data-i18n="p-p">Compare orientations, preview supports (gold) and holes (pink) layer by layer.</p>
             </figcaption>
           </figure>
         </div>
         <div style="margin-top: 24px;">
           <figure class="shot">
-            <img src="docs/plate.png" alt="Bauplatte mit mehreren Teilen" onerror="handleImgError(this, 'docs/plate.png')" />
+            <img src="docs/plate.png" alt="Build plate with several parts" onerror="handleImgError(this, 'docs/plate.png')" />
             <figcaption>
-              <strong data-i18n="pl-t">Bauplatte planen (.rayplate / raycraft-plate.stl)</strong>
-              <p data-i18n="pl-p">Bis zu 32 Modelle anordnen, duplizieren, gruppieren, Kollisionen prüfen und gemeinsam exportieren.</p>
+              <strong data-i18n="pl-t">Plan a build plate (.rayplate / raycraft-plate.stl)</strong>
+              <p data-i18n="pl-p">Arrange up to 32 models, duplicate, group, check clearance and export as one STL.</p>
             </figcaption>
           </figure>
         </div>
@@ -478,23 +512,23 @@
     <section id="simulation">
       <div class="container">
         <div class="section-header">
-          <h2 data-i18n="sim-title">Schichtsimulation & Fehlerkorrektur</h2>
-          <p data-i18n="sim-desc">Schätzt Ablösekräfte pro Schicht anhand von Querschnitt, Hubtempo und Kammerfläche – und vergleicht Varianten vor dem Druck.</p>
+          <h2 data-i18n="sim-title">Layer simulation & corrections</h2>
+          <p data-i18n="sim-desc">Estimates peel forces per layer from cross-section, lift speed and cavity area — and compares variants before printing.</p>
         </div>
 
         <div class="grid-2">
           <figure class="shot">
-            <img src="docs/corrections.png" alt="Simulation und Fehlerkorrektur" onerror="handleImgError(this, 'docs/corrections.png')" />
+            <img src="docs/corrections.png" alt="Simulation and corrections" onerror="handleImgError(this, 'docs/corrections.png')" />
             <figcaption>
-              <strong data-i18n="c-t">Variantenvergleich & Korrekturvorschläge</strong>
-              <p data-i18n="c-p">Vergleicht zwölf Varianten ohne trainiertes Modell; markierte Kontakte zeigen zusätzliche Stützen.</p>
+              <strong data-i18n="c-t">Variant comparison & corrections</strong>
+              <p data-i18n="c-p">Compares twelve variants without a trained model; highlighted contacts show proposed extra supports.</p>
             </figcaption>
           </figure>
           <figure class="shot">
-            <img src="docs/physics.png" alt="Vollständige Simulation" onerror="handleImgError(this, 'docs/physics.png')" />
+            <img src="docs/physics.png" alt="Full simulation" onerror="handleImgError(this, 'docs/physics.png')" />
             <figcaption>
-              <strong data-i18n="ph-t">Vollständige Schichtsimulation</strong>
-              <p data-i18n="ph-p">Gesamte Ablösekraft-Kurve über die Bauhöhe mit Hervorhebung kritischer Schichten.</p>
+              <strong data-i18n="ph-t">Full layer simulation</strong>
+              <p data-i18n="ph-p">Full release force profile across build height highlighting critical layers.</p>
             </figcaption>
           </figure>
         </div>
@@ -502,8 +536,8 @@
         <div class="callout">
           <div class="callout-icon">ℹ</div>
           <div>
-            <h4 data-i18n="br-h">Slicer-Anbindung</h4>
-            <p data-i18n="br-p">Das signierte Plugin für RayCraft 0.4.0-beta.10 liest mit deiner Erlaubnis Szenendaten. Der Test unter Windows bestätigte Import und Analyse. Weil beta.10 keine Modellnetze liefert, zeigt RayCraft ein Teilergebnis. Für die vollständige Geometrieprüfung öffnest du die STL in der eigenständigen Werkstatt.</p>
+            <h4 data-i18n="br-h">Slicer integration</h4>
+            <p data-i18n="br-p">With your permission, the signed test package for RayCraft 0.4.0-beta.10 reads scene data. Import and analysis were tested on Windows. The package does not use model meshes yet, so RayCraft shows a partial result. RayCraft provides meshes to plugins from 0.4.0-beta.12; a package that uses them is in progress. Until then, open the STL in the standalone Workshop for full geometry checks.</p>
           </div>
         </div>
       </div>
@@ -513,13 +547,13 @@
     <section id="cli" class="alt">
       <div class="container">
         <div class="section-header">
-          <h2 data-i18n="cli-title">CLI-Schnellstart (Rust 1.97.1 & Cargo)</h2>
-          <p data-i18n="cli-desc">Alle Befehle arbeiten nach dem ersten <code>cargo fetch --locked</code> offline und verändern keine Eingabedateien.</p>
+          <h2 data-i18n="cli-title">CLI quick start (Rust 1.97.1 & Cargo)</h2>
+          <p data-i18n="cli-desc">After the initial <code>cargo fetch --locked</code>, all commands run offline and leave input files unchanged.</p>
         </div>
 
         <div class="grid-3">
           <div class="code-box">
-            <span class="label" data-i18n="c1">1. Abhängigkeiten laden, bauen & Dashboard</span>
+            <span class="label" data-i18n="c1">1. Fetch dependencies, build & dashboard</span>
             <div class="code-row">
               <pre>cargo fetch --locked
 cargo build --release --locked --offline --bins
@@ -529,7 +563,7 @@ cargo run --release --locked --offline --bin dashboard</pre>
           </div>
 
           <div class="code-box">
-            <span class="label" data-i18n="c2">2. STL prüfen, ausrichten & vorbereiten</span>
+            <span class="label" data-i18n="c2">2. Inspect, orient & prepare STL</span>
             <div class="code-row">
               <pre>cargo run --release --locked --offline --bin stl -- modell.stl
 cargo run --release --locked --offline --bin stl -- modell.stl --orient
@@ -539,7 +573,7 @@ cargo run --release --locked --offline --bin stl -- modell.stl --prepare example
           </div>
 
           <div class="code-box">
-            <span class="label" data-i18n="c3">3. Drift, Transfer & Ensemble</span>
+            <span class="label" data-i18n="c3">3. Drift, transfer & ensemble</span>
             <div class="code-row">
               <pre>cargo run --release --locked --offline --bin learn -- drift examples/feedback-context.json
 cargo run --release --locked --offline --bin learn -- sources examples/feedback-target.json
@@ -552,20 +586,28 @@ cargo run --release --locked --offline --bin learn -- ensemble examples/feedback
         <div class="callout">
           <div class="callout-icon">⚠</div>
           <div>
-            <h4 data-i18n="disc-h">Wichtiger Hinweis</h4>
-            <p data-i18n="disc-p">Alle geometrischen Bewertungen, KI-Scores, Drift-Alarme und Kraftkalibrierungen sind Heuristiken zur Entscheidungshilfe. Sie garantieren keinen erfolgreichen Druck und ersetzen nicht die Kontrolle von Wandstärken, Abfluss und Stützen im Slicer.</p>
+            <h4 data-i18n="disc-h">Important notice</h4>
+            <p data-i18n="disc-p">All geometric evaluations, AI scores, drift warnings and force calibrations are heuristic decision aids. They do not guarantee print success and do not replace checking walls, drainage and supports in your slicer.</p>
           </div>
         </div>
       </div>
     </section>
   <section id="license"><div class="container">
-<h2 data-i18n="license-title">Lizenz des AI-Plugins</h2>
+<h2 data-i18n="license-title">RayCraft AI Plugin license</h2>
 <div class="grid-2 learn-row">
-<article class="card"><h3 data-i18n="hobby">Hobby und Bildung</h3><p data-i18n="free">Private Projekte, Geschenke und nichtkommerzielle Lehre, Forschung und gemeinnützige Arbeit sind kostenlos. Für die Weitergabe gelten die Bedingungen in Abschnitt 4.</p></article>
-<article class="card"><h3 data-i18n="business">Geschäftliche Nutzung</h3><p data-i18n="agreement">Für geschäftliche Nutzung ist vorab eine schriftliche Vereinbarung erforderlich. Das gilt auch für einen einzelnen Drucker, Auftragsdruck, interne Prototypen und OEM-Integration.</p>
-<a class="btn btn-primary" href="https://github.com/hellraicer" data-i18n="contact">Kontakt auf GitHub</a></article></div>
-<p class="license-note" data-i18n="earlier">Frühere Lizenzrechte bleiben bestehen. Das zuvor gebaute beta.10-Paket 0.9.46 steht weiterhin unter AGPL-3.0-only. Die neuen Bedingungen gelten für das AI-Plugin ab dem Lizenzwechsel, unabhängig von RayCraft Slicer und dieser Website.</p>
-<details><summary data-i18n="terms">Lizenztext (Englisch)</summary><pre lang="en">RayCraft AI Plugin Non-Commercial License 1.0
+<article class="card"><h3 data-i18n="hobby">Hobby and education</h3><p data-i18n="free">Personal projects, gifts and non-commercial teaching, research and charitable activities are free. Redistribution is subject to section 4.</p></article>
+<article class="card"><h3 data-i18n="business">Business use</h3><p data-i18n="agreement">Obtain a written agreement before commercial use, even on one printer. This includes paid printing, internal prototyping and OEM integration.</p>
+<a class="btn btn-primary" href="https://github.com/hellraicer" data-i18n="contact">Contact on GitHub</a></article></div>
+<div class="table-wrap" style="margin: 20px 0;"><table>
+<thead><tr><th data-i18n="lt-part">Part</th><th data-i18n="lt-lic">License</th></tr></thead>
+<tbody>
+<tr><td data-i18n="lt-plugin">RayCraft AI Plugin (current revisions)</td><td>RayCraft AI Plugin Non-Commercial License 1.0</td></tr>
+<tr><td data-i18n="lt-old">Earlier revisions and the existing 0.9.46 beta.10 package</td><td data-i18n="lt-old-v">Their original terms (AGPL-3.0-only)</td></tr>
+<tr><td data-i18n="lt-web">This website</td><td>All rights reserved</td></tr>
+<tr><td data-i18n="lt-rc">RayCraft slicer, dependencies and third-party material</td><td data-i18n="lt-rc-v">Their own licenses</td></tr>
+</tbody></table></div>
+<p class="license-note" data-i18n="earlier">Earlier grants remain valid. The existing 0.9.46 beta.10 package remains under AGPL-3.0-only. The new terms apply to the RayCraft AI Plugin from the license change onward, independently of RayCraft Slicer and this website.</p>
+<details><summary data-i18n="terms">License text (English)</summary><pre lang="en">RayCraft AI Plugin Non-Commercial License 1.0
 
 Copyright (c) 2026 hellraicer and the respective contributors
 
@@ -637,12 +679,21 @@ and rights holders accept no liability for claims or losses arising from
 its use, including lost data, failed prints and damage to equipment.
 </pre></details>
 </div></section>
+
+  <!-- Community & links (synced) -->
+  <section id="community" class="alt"><div class="container">
+    <div class="section-header">
+      <h2 data-i18n="community-title">Community & links</h2>
+      <p data-i18n="community-desc">Questions, bug reports and feedback are welcome on Discord.</p>
+    </div>
+    <!-- sync:links --><div class="link-row"><a class="btn btn-secondary" href="https://hellraicer.github.io/RayCraft/" target="_blank" rel="noopener"><span data-lang="en">RayCraft website</span><span data-lang="de">RayCraft-Webseite</span></a><a class="btn btn-secondary" href="https://github.com/hellraicer/RayCraft/releases" target="_blank" rel="noopener"><span data-lang="en">RayCraft releases</span><span data-lang="de">RayCraft-Releases</span></a><a class="btn btn-secondary" href="https://github.com/hellraicer/RayCraft" target="_blank" rel="noopener"><span data-lang="en">RayCraft on GitHub</span><span data-lang="de">RayCraft auf GitHub</span></a></div><div class="link-row"><a class="btn btn-discord" href="https://discord.gg/QvQESnprV" target="_blank" rel="noopener"><span data-lang="en">Discord: News</span><span data-lang="de">Discord: News</span></a><a class="btn btn-discord" href="https://discord.gg/ZUp783sB3" target="_blank" rel="noopener"><span data-lang="en">Discord: General</span><span data-lang="de">Discord: General</span></a><a class="btn btn-discord" href="https://discord.gg/KUAX4QYZC" target="_blank" rel="noopener"><span data-lang="en">Discord: Bug report</span><span data-lang="de">Discord: Bug report</span></a><a class="btn btn-discord" href="https://discord.gg/JJ3pHgDyQ" target="_blank" rel="noopener"><span data-lang="en">Discord: Feedback</span><span data-lang="de">Discord: Feedback</span></a></div><!-- /sync:links -->
+  </div></section>
 </main>
 
   <footer>
     <div class="container">
-      <p id="footer-copy">© 2026 Hellraicer · Website · <strong>All Rights Reserved</strong> · <a href="https://github.com/hellraicer/RayCraft" target="_blank" rel="noopener">RayCraft Slicer</a></p>
-      <p id="footer-note">Lokale Verarbeitung ohne Netzwerkzwang. Optionale Synchronisierung nur mit ausdrücklicher Zustimmung.</p>
+      <p id="footer-copy">© 2026 Hellraicer · Website: <strong>All rights reserved</strong> · RayCraft AI Plugin: Non-Commercial License 1.0 · <a href='https://github.com/hellraicer/RayCraft' target='_blank' rel='noopener'>RayCraft Slicer</a></p>
+      <p id="footer-note">Local processing without network requirements. Optional sync only with explicit consent.</p>
     </div>
   </footer>
 
@@ -684,7 +735,7 @@ its use, including lost data, failed prints and damage to equipment.
         "cli-title": "CLI-Schnellstart (Rust 1.97.1 & Cargo)", "cli-desc": "Alle Befehle arbeiten nach dem ersten <code>cargo fetch --locked</code> offline und verändern keine Eingabedateien.",
         "c1": "1. Abhängigkeiten laden, bauen & Dashboard", "c2": "2. STL prüfen, ausrichten & vorbereiten", "c3": "3. Drift, Transfer & Ensemble",
         "disc-h": "Wichtiger Hinweis", "disc-p": "Alle geometrischen Bewertungen, KI-Scores, Drift-Alarme und Kraftkalibrierungen sind Heuristiken zur Entscheidungshilfe. Sie garantieren keinen erfolgreichen Druck und ersetzen nicht die Kontrolle von Wandstärken, Abfluss und Stützen im Slicer.",
-        "footer-copy": "© 2026 Hellraicer · Website · <strong>All Rights Reserved</strong> · <a href='https://github.com/hellraicer/RayCraft' target='_blank' rel='noopener'>RayCraft Slicer</a>",
+        "footer-copy": "© 2026 Hellraicer · Website: <strong>All rights reserved</strong> · RayCraft AI Plugin: Non-Commercial License 1.0 · <a href='https://github.com/hellraicer/RayCraft' target='_blank' rel='noopener'>RayCraft Slicer</a>",
         "footer-note": "Lokale Verarbeitung ohne Netzwerkzwang. Optionale Synchronisierung nur mit ausdrücklicher Zustimmung."
       },
       en: {
@@ -723,19 +774,21 @@ its use, including lost data, failed prints and damage to equipment.
         "cli-title": "CLI quick start (Rust 1.97.1 & Cargo)", "cli-desc": "After the initial <code>cargo fetch --locked</code>, all commands run offline and leave input files unchanged.",
         "c1": "1. Fetch dependencies, build & dashboard", "c2": "2. Inspect, orient & prepare STL", "c3": "3. Drift, transfer & ensemble",
         "disc-h": "Important notice", "disc-p": "All geometric evaluations, AI scores, drift warnings and force calibrations are heuristic decision aids. They do not guarantee print success and do not replace checking walls, drainage and supports in your slicer.",
-        "footer-copy": "© 2026 Hellraicer · Website · <strong>All Rights Reserved</strong> · <a href='https://github.com/hellraicer/RayCraft' target='_blank' rel='noopener'>RayCraft Slicer</a>",
+        "footer-copy": "© 2026 Hellraicer · Website: <strong>All rights reserved</strong> · RayCraft AI Plugin: Non-Commercial License 1.0 · <a href='https://github.com/hellraicer/RayCraft' target='_blank' rel='noopener'>RayCraft Slicer</a>",
         "footer-note": "Local processing without network requirements. Optional sync only with explicit consent."
       }
     };
 
-    Object.assign(translations.de, {"nav-license": "Lizenz", "light": "Hell", "dark": "Dunkel", "preview": "Dashboard-Vorschau", "local": "100 % lokal", "pieces": "32 Teile", "br-p": "Das signierte Plugin für RayCraft 0.4.0-beta.10 liest mit deiner Erlaubnis Szenendaten. Der Test unter Windows bestätigte Import und Analyse. Weil beta.10 keine Modellnetze liefert, zeigt RayCraft ein Teilergebnis. Für die vollständige Geometrieprüfung öffnest du die STL in der eigenständigen Werkstatt.", "checks": "Welche Prüfung hilft bei meinem Drucker?", "learn-order": "Bestätige eine umgesetzte Empfehlung. Nach zehn weiteren Drucken vergleicht das Dashboard die Ergebnisse mit den zehn davor. Ab drei getrennten Kontrollen beeinflussen die jüngsten zwölf auswertbaren Vergleiche die Reihenfolge der Hinweise für dieses Gerät und Harz. Die Druckparameter bleiben unverändert.", "example": "Beispieldaten · Drei Verbesserungen nach Haftungsprüfungen. Der Vergleich belegt keine Ursache.", "license-title": "Lizenz des AI-Plugins", "hobby": "Hobby und Bildung", "free": "Private Projekte, Geschenke und nichtkommerzielle Lehre, Forschung und gemeinnützige Arbeit sind kostenlos. Für die Weitergabe gelten die Bedingungen in Abschnitt 4.", "business": "Geschäftliche Nutzung", "agreement": "Für geschäftliche Nutzung ist vorab eine schriftliche Vereinbarung erforderlich. Das gilt auch für einen einzelnen Drucker, Auftragsdruck, interne Prototypen und OEM-Integration.", "contact": "Kontakt auf GitHub", "terms": "Lizenztext (Englisch)", "earlier": "Frühere Lizenzrechte bleiben bestehen. Das zuvor gebaute beta.10-Paket 0.9.46 steht weiterhin unter AGPL-3.0-only. Die neuen Bedingungen gelten für das AI-Plugin ab dem Lizenzwechsel, unabhängig von RayCraft Slicer und dieser Website."});
-    Object.assign(translations.en, {"nav-license": "License", "light": "Light", "dark": "Dark", "preview": "Dashboard preview", "local": "100% local", "pieces": "32 parts", "br-p": "With your permission, the signed plugin for RayCraft 0.4.0-beta.10 reads scene data. Import and analysis were tested on Windows. The result is partial because beta.10 does not provide meshes. Open the STL in the standalone Workshop for full geometry checks.", "checks": "Which check helps on my printer?", "learn-order": "Confirm a recommendation after applying it. After ten more prints the dashboard compares the results with the previous ten. Once three separate checks are available, the latest twelve eligible comparisons help rank recommendations for this device and resin. Print settings stay unchanged.", "example": "Sample data · Three improvements following adhesion checks. The comparison cannot establish cause.", "license-title": "AI plugin license", "hobby": "Hobby and education", "free": "Personal projects, gifts and non-commercial teaching, research and charitable activities are free. Redistribution is subject to section 4.", "business": "Business use", "agreement": "Obtain a written agreement before commercial use, even on one printer. This includes paid printing, internal prototyping and OEM integration.", "contact": "Contact on GitHub", "terms": "License text (English)", "earlier": "Earlier grants remain valid. The existing 0.9.46 beta.10 package remains under AGPL-3.0-only. The new terms apply to the AI plugin from the license change onward, independently of RayCraft Slicer and this website."});
+    Object.assign(translations.de, {"nav-license": "Lizenz", "light": "Hell", "dark": "Dunkel", "preview": "Dashboard-Vorschau", "local": "100 % lokal", "pieces": "32 Teile", "br-p": "Das signierte Testpaket für RayCraft 0.4.0-beta.10 liest mit deiner Erlaubnis Szenendaten. Der Test unter Windows bestätigte Import und Analyse. Das Paket nutzt noch keine Modellnetze, daher zeigt RayCraft ein Teilergebnis. RayCraft stellt Plugins ab 0.4.0-beta.12 Netze bereit; ein Paket, das sie nutzt, ist in Arbeit. Bis dahin öffnest du die STL für die vollständige Geometrieprüfung in der eigenständigen Werkstatt.", "checks": "Welche Prüfung hilft bei meinem Drucker?", "learn-order": "Bestätige eine umgesetzte Empfehlung. Nach zehn weiteren Drucken vergleicht das Dashboard die Ergebnisse mit den zehn davor. Ab drei getrennten Kontrollen beeinflussen die jüngsten zwölf auswertbaren Vergleiche die Reihenfolge der Hinweise für dieses Gerät und Harz. Die Druckparameter bleiben unverändert.", "example": "Beispieldaten · Drei Verbesserungen nach Haftungsprüfungen. Der Vergleich belegt keine Ursache.", "license-title": "Lizenz des RayCraft AI Plugin", "hobby": "Hobby und Bildung", "free": "Private Projekte, Geschenke und nichtkommerzielle Lehre, Forschung und gemeinnützige Arbeit sind kostenlos. Für die Weitergabe gelten die Bedingungen in Abschnitt 4.", "business": "Geschäftliche Nutzung", "agreement": "Für geschäftliche Nutzung ist vorab eine schriftliche Vereinbarung erforderlich. Das gilt auch für einen einzelnen Drucker, Auftragsdruck, interne Prototypen und OEM-Integration.", "contact": "Kontakt auf GitHub", "terms": "Lizenztext (Englisch)", "earlier": "Frühere Lizenzrechte bleiben bestehen. Das zuvor gebaute beta.10-Paket 0.9.46 steht weiterhin unter AGPL-3.0-only. Die neuen Bedingungen gelten für das RayCraft AI Plugin ab dem Lizenzwechsel, unabhängig von RayCraft Slicer und dieser Website."});
+    Object.assign(translations.en, {"nav-license": "License", "light": "Light", "dark": "Dark", "preview": "Dashboard preview", "local": "100% local", "pieces": "32 parts", "br-p": "With your permission, the signed test package for RayCraft 0.4.0-beta.10 reads scene data. Import and analysis were tested on Windows. The package does not use model meshes yet, so RayCraft shows a partial result. RayCraft provides meshes to plugins from 0.4.0-beta.12; a package that uses them is in progress. Until then, open the STL in the standalone Workshop for full geometry checks.", "checks": "Which check helps on my printer?", "learn-order": "Confirm a recommendation after applying it. After ten more prints the dashboard compares the results with the previous ten. Once three separate checks are available, the latest twelve eligible comparisons help rank recommendations for this device and resin. Print settings stay unchanged.", "example": "Sample data · Three improvements following adhesion checks. The comparison cannot establish cause.", "license-title": "RayCraft AI Plugin license", "hobby": "Hobby and education", "free": "Personal projects, gifts and non-commercial teaching, research and charitable activities are free. Redistribution is subject to section 4.", "business": "Business use", "agreement": "Obtain a written agreement before commercial use, even on one printer. This includes paid printing, internal prototyping and OEM integration.", "contact": "Contact on GitHub", "terms": "License text (English)", "earlier": "Earlier grants remain valid. The existing 0.9.46 beta.10 package remains under AGPL-3.0-only. The new terms apply to the RayCraft AI Plugin from the license change onward, independently of RayCraft Slicer and this website."});
+    Object.assign(translations.de, {"nav-status": "Status", "nav-compat": "Kompatibilität", "nav-community": "Community", "btn-rcweb": "RayCraft-Webseite", "status-title": "Stand", "news-title": "Neuigkeiten", "community-title": "Community & Links", "community-desc": "Fragen, Fehlermeldungen und Feedback gern auf Discord.", "lt-part": "Teil", "lt-lic": "Lizenz", "lt-plugin": "RayCraft AI Plugin (aktuelle Revisionen)", "lt-old": "Frühere Revisionen und das bestehende beta.10-Paket 0.9.46", "lt-old-v": "Ursprüngliche Bedingungen (AGPL-3.0-only)", "lt-web": "Diese Webseite", "lt-rc": "Slicer RayCraft, Abhängigkeiten und Material Dritter", "lt-rc-v": "Eigene Lizenzen"});
+    Object.assign(translations.en, {"nav-status": "Status", "nav-compat": "Compatibility", "nav-community": "Community", "btn-rcweb": "RayCraft website", "status-title": "Status", "news-title": "News", "community-title": "Community & links", "community-desc": "Questions, bug reports and feedback are welcome on Discord.", "lt-part": "Part", "lt-lic": "License", "lt-plugin": "RayCraft AI Plugin (current revisions)", "lt-old": "Earlier revisions and the existing 0.9.46 beta.10 package", "lt-old-v": "Their original terms (AGPL-3.0-only)", "lt-web": "This website", "lt-rc": "RayCraft slicer, dependencies and third-party material", "lt-rc-v": "Their own licenses"});
     const images = {
       de: { overview: "docs/overview-de.png", models: "docs/models-de.png", history: "docs/history-de.png" },
       en: { overview: "docs/overview.png", models: "docs/models.png", history: "docs/history.png" }
     };
 
-    let currentLang = 'de';
+    let currentLang = 'en';
 
     function handleImgError(img, path) {
       const box = document.createElement('div');
@@ -758,7 +811,7 @@ its use, including lost data, failed prints and damage to equipment.
       preview(darkPreview);
       document.getElementById('priority').src='docs/priority-'+lang+'.png';
       document.getElementById('priority').alt=translations[lang].checks;
-      document.title='RayCraft AI Plugin · '+translations[lang].preview;
+      try { localStorage.setItem('raycraft-ai-lang', lang); } catch (e) {}
       document.documentElement.lang = currentLang;
       document.getElementById('lang-de').classList.toggle('active', currentLang === 'de');
       document.getElementById('lang-en').classList.toggle('active', currentLang === 'en');
@@ -777,6 +830,12 @@ its use, including lost data, failed prints and damage to equipment.
         if (el && el.tagName === 'IMG') el.src = images[currentLang][k];
       });
     }
+
+    (function initLanguage() {
+      let lang = new URLSearchParams(location.search).get('lang');
+      if (!lang) { try { lang = localStorage.getItem('raycraft-ai-lang'); } catch (e) {} }
+      toggleLanguage(lang === 'de' ? 'de' : 'en');
+    })();
 
     function copyCode(btn) {
       const code = btn.previousElementSibling.innerText;

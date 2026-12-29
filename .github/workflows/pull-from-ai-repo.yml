@@ -4,42 +4,66 @@ on:
   repository_dispatch:
     types: [ai-repo-updated]
   schedule:
-    - cron: '0 4 * * *' # Backup: einmal täglich um 04:00 Uhr UTC
-  workflow_dispatch:    # Manuell über den Actions-Tab startbar
+    - cron: '0 4 * * *' # Backup: daily at 04:00 UTC
+  workflow_dispatch:    # Manual start from the Actions tab
 
 permissions:
   contents: write
 
+concurrency:
+  group: pull-from-ai-repo
+  cancel-in-progress: false
+
 jobs:
   sync-ai:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout raycraft-ai-website
         uses: actions/checkout@v4
 
-      - name: Checkout RayCraft-AI-Plugin (Quelle)
+      # Private source: only the released files, never committed or uploaded.
+      - name: Checkout released files from RayCraft-AI-Plugin
         uses: actions/checkout@v4
         with:
           repository: hellraicer/RayCraft-AI-Plugin
+          ref: develop
           token: ${{ secrets.AI_REPO_TOKEN }}
           path: source-ai
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Cargo.toml
+            /website/content.json
+            /website/images.txt
+            /docs/*.png
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '24'
 
-      - name: Sync version and images
-        run: node scripts/sync-from-ai.mjs
+      - name: Sync released content
+        run: node scripts/sync-from-ai.mjs source-ai
+
+      - name: Remove private checkout
+        if: always()
+        run: rm -rf source-ai
 
       - name: Commit and push changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html docs/
+          git add index.html docs/*.png
+          unexpected=$(git diff --staged --name-only | grep -vE '^(index\.html|docs/[a-z0-9-]+\.png)$' || true)
+          if [ -n "$unexpected" ]; then
+            echo "::error::Unexpected files staged: $unexpected"
+            exit 1
+          fi
           if git diff --staged --quiet; then
-            echo "Alles bereits aktuell."
+            echo "Everything is up to date."
           else
-            git commit -m "chore: sync version and docs from RayCraft-AI-Plugin"
+            git commit -m "chore: sync released content from RayCraft-AI-Plugin"
             git push
           fi
