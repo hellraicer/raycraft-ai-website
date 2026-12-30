@@ -109,9 +109,12 @@
     .dl-item small { color: var(--text-muted); font-size: 0.8rem; max-width: 300px; }
     .brand, .nav-links a { white-space: nowrap; }
     .brand { flex-shrink: 0; margin-right: 16px; }
-    @media(max-width:1300px){.nav-links{display:none}}
+    header .container { max-width: 1400px; }
+    header .nav-right, header .nav-links { gap: 14px; }
+    @media(max-width:1359px){.nav-links{display:none}}
     .nav-dl { padding: 7px 16px; font-size: 0.84rem; white-space: nowrap; }
-    @media(max-width:520px){.nav-right{gap:10px}.nav-dl{padding:7px 11px;font-size:0.78rem}.brand span:not(.badge){font-size:0.92rem}.btn-lg{padding:14px 22px}}
+    @media(max-width:520px){header .nav-right{gap:10px}.nav-dl{padding:7px 11px;font-size:0.78rem}.brand span:not(.badge){font-size:0.92rem}.btn-lg{padding:14px 22px}}
+    @media(max-width:389px){header .container{padding-inline:12px}.brand{margin-right:0}header .nav-right{gap:6px}.nav-dl{padding:7px 8px;font-size:0.72rem}.lang-btn{padding:4px 7px}}
 
     /* Stats Strip */
     .stats {
