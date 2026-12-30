@@ -114,7 +114,7 @@
     @media(max-width:1359px){.nav-links{display:none}}
     .nav-dl { padding: 7px 16px; font-size: 0.84rem; white-space: nowrap; }
     @media(max-width:520px){header .nav-right{gap:10px}.nav-dl{padding:7px 11px;font-size:0.78rem}.brand span:not(.badge){font-size:0.92rem}.btn-lg{padding:14px 22px}}
-    @media(max-width:389px){header .container{padding-inline:12px}.brand{margin-right:0}header .nav-right{gap:6px}.nav-dl{padding:7px 8px;font-size:0.72rem}.lang-btn{padding:4px 7px}}
+    @media(max-width:479px){header .container{padding-inline:12px}.brand{margin-right:0}header .nav-right{gap:6px}.nav-dl{padding:7px 8px;font-size:0.72rem}.lang-btn{padding:4px 7px}}
 
     /* Stats Strip */
     .stats {
@@ -231,7 +231,7 @@
       .grid-2 { grid-template-columns: 1fr; }
     }
 
-    section[id]{scroll-margin-top:70px}
+    section[id]{scroll-margin-top:72px}
     .previewbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;flex-wrap:wrap}
     .previewbar button{font:inherit;font-size:.88rem;font-weight:600;background:transparent;color:var(--text);border:0;border-radius:8px;padding:8px 16px;cursor:pointer}
     .previewbar button[aria-pressed=true]{background:#69ead5;color:#092636}
@@ -248,6 +248,21 @@
     @media(max-width:940px){.grid-2{grid-template-columns:minmax(0,1fr)}}
     @media(max-width:520px){.brand .badge{display:none}.container{padding-inline:16px}.brand{font-size:1rem}.previewbar{justify-content:center}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+    /* Header menu button */
+    .menu-toggle { display: none; order: 1; flex-shrink: 0; width: 44px; height: 44px; align-items: center; justify-content: center; background: rgba(255,255,255,0.04); color: var(--text); border: 1px solid var(--border); border-radius: 10px; cursor: pointer; }
+    .menu-toggle svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+    .menu-toggle .icon-close, .menu-toggle[aria-expanded="true"] .icon-open { display: none; }
+    .menu-toggle[aria-expanded="true"] .icon-close { display: block; }
+    header a:focus-visible, header button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media(max-width:1359px){
+      .menu-toggle { display: inline-flex; }
+      header.menu-open .nav-links { display: flex; flex-direction: column; gap: 0; position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100vh - 71px); max-height: calc(100dvh - 71px); overflow-y: auto; overscroll-behavior: contain; padding: 8px 0 12px; background: #06090e; border-bottom: 1px solid var(--border); box-shadow: 0 16px 32px rgba(0,0,0,0.45); font-size: 1rem; }
+      header .nav-links a { display: flex; align-items: center; flex-shrink: 0; min-height: 44px; padding: 0 24px; }
+      header .nav-links a:focus-visible { outline-offset: -2px; }
+    }
+    @media(max-width:699px){.brand .badge{display:none}}
+    @media(max-width:599px){.brand{margin-right:4px}.brand span:not(.badge){white-space:normal;max-width:6.6em;line-height:1.15}}
     html[lang="en"] [data-lang="de"], html[lang="de"] [data-lang="en"] { display: none !important; }
     .status-pill { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(244, 114, 182, 0.12); color: var(--accent-pink); border: 1px solid rgba(244, 114, 182, 0.35); font-weight: 700; font-size: 0.85rem; margin-bottom: 18px; }
     .news { list-style: none; padding: 0; margin: 0; }
@@ -268,7 +283,8 @@
         <span class="badge" data-sync="version">v0.9.49</span>
       </div>
       <div class="nav-right">
-        <nav class="nav-links">
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu" title="Menu"><svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <nav class="nav-links" id="nav-menu">
           <a href="#status" data-i18n="nav-status">Status</a>
           <a href="#compatibility" data-i18n="nav-compat">Compatibility</a>
           <a href="#ai" data-i18n="nav-ai">AI & Learning</a>
@@ -840,6 +856,7 @@ its use, including lost data, failed prints and damage to equipment.
       document.querySelectorAll('[data-num]').forEach(el => { el.textContent = lang === 'de' ? el.dataset.num.replace('.', ',') : el.dataset.num; });
       document.querySelectorAll('[data-i18n-alt]').forEach(el => { const t = translations[lang][el.getAttribute('data-i18n-alt')]; if (t) el.alt = t; });
       document.documentElement.lang = currentLang;
+      ['aria-label', 'title'].forEach(a => document.getElementById('menu-toggle').setAttribute(a, currentLang === 'de' ? 'Menü' : 'Menu'));
       document.getElementById('lang-de').classList.toggle('active', currentLang === 'de');
       document.getElementById('lang-en').classList.toggle('active', currentLang === 'en');
       document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -862,6 +879,25 @@ its use, including lost data, failed prints and damage to equipment.
       let lang = new URLSearchParams(location.search).get('lang');
       if (!lang) { try { lang = localStorage.getItem('raycraft-ai-lang'); } catch (e) {} }
       toggleLanguage(lang === 'de' ? 'de' : 'en');
+    })();
+
+    (function initMenu() {
+      const header = document.querySelector('header');
+      const button = document.getElementById('menu-toggle');
+      const menu = document.getElementById('nav-menu');
+      const isOpen = () => header.classList.contains('menu-open');
+      const setOpen = open => {
+        header.classList.toggle('menu-open', open);
+        button.setAttribute('aria-expanded', String(open));
+      };
+      button.addEventListener('click', () => setOpen(!isOpen()));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+      document.addEventListener('click', e => { if (!header.contains(e.target)) setOpen(false); });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && isOpen()) { setOpen(false); button.focus(); }
+      });
+      header.addEventListener('focusout', e => { if (e.relatedTarget && !header.contains(e.relatedTarget)) setOpen(false); });
+      window.matchMedia('(min-width: 1360px)').addEventListener('change', e => { if (e.matches) setOpen(false); });
     })();
 
     function copyCode(btn) {
