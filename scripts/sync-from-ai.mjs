@@ -120,9 +120,17 @@ const images = names.map((n) => {
   return { name: n, data };
 });
 
+// Download link of the plugin package (released .dfplugin link) for the hero and header buttons
+const dl = links.find((k) => k.group === 'raycraft' && /^https:\/\/github\.com\/hellraicer\/[A-Za-z0-9._-]+\/releases\/download\/[^/]+\/[A-Za-z0-9._-]+\.dfplugin$/.test(k.url));
+if (!dl) fail('links: no .dfplugin download link found');
+const dlHero = { en: `Download RayCraft AI ${version}`, de: `RayCraft AI ${version} herunterladen` };
+const dlNav = { en: `Download AI ${version}`, de: `KI ${version} laden` };
+
 // 4. Render
 const span = (v, tag = 'span', cls = '') => LANGS.map((l) => `<${tag}${cls ? ` class="${cls}"` : ''} data-lang="${l}">${esc(v[l])}</${tag}>`).join('');
 const blocks = {
+  'hero-dl': `<div class="dl-item"><a class="btn btn-primary btn-lg" href="${esc(dl.url)}" rel="noopener">${span(dlHero)}</a><small>Windows x64</small></div>`,
+  'nav-dl': `<a class="btn btn-primary nav-dl" href="${esc(dl.url)}" rel="noopener">${span(dlNav)}</a>`,
   'status-pill': `<span class="status-pill">${span(status.label)}</span>`,
   status: `<p><span class="status-pill">${span(status.label)}</span></p><p>${span(status.text)}</p>`,
   features: `<div class="grid-3">${features.map((f) => `<div class="card">${LANGS.map((l) => `<div data-lang="${l}"><h3>${esc(f[l].title)}</h3><p>${esc(f[l].text)}</p></div>`).join('')}</div>`).join('')}</div>`,

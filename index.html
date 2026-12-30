@@ -103,6 +103,15 @@
     .btn:hover { transform: translateY(-2px); text-decoration: none; }
     .btn-primary { background: var(--accent); color: #041016; box-shadow: 0 4px 20px rgba(34, 211, 238, 0.28); }
     .btn-secondary { background: rgba(255, 255, 255, 0.05); color: var(--text); border: 1px solid var(--border); }
+    .btn-lg { padding: 15px 30px; font-size: 1.04rem; }
+    .dl-row { display: flex; justify-content: center; align-items: flex-start; flex-wrap: wrap; gap: 20px 28px; margin-bottom: 20px; }
+    .dl-item { display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: 100%; }
+    .dl-item small { color: var(--text-muted); font-size: 0.8rem; max-width: 300px; }
+    .brand, .nav-links a { white-space: nowrap; }
+    .brand { flex-shrink: 0; margin-right: 16px; }
+    @media(max-width:1300px){.nav-links{display:none}}
+    .nav-dl { padding: 7px 16px; font-size: 0.84rem; white-space: nowrap; }
+    @media(max-width:520px){.nav-right{gap:10px}.nav-dl{padding:7px 11px;font-size:0.78rem}.brand span:not(.badge){font-size:0.92rem}.btn-lg{padding:14px 22px}}
 
     /* Stats Strip */
     .stats {
@@ -268,6 +277,7 @@
           <a href="#community" data-i18n="nav-community">Community</a>
           <a href="https://hellraicer.github.io/RayCraft/" target="_blank" rel="noopener">RayCraft</a>
         </nav>
+        <!-- sync:nav-dl --><a class="btn btn-primary nav-dl" href="https://github.com/hellraicer/raycraft-ai-website/releases/download/v0.9.49/RayCraft-AI-0.9.49-Windows.dfplugin" rel="noopener"><span data-lang="en">Download AI 0.9.49</span><span data-lang="de">KI 0.9.49 laden</span></a><!-- /sync:nav-dl -->
         <div class="lang-toggle" title="English / Deutsch" aria-label="English / Deutsch">
           <button class="lang-btn active" id="lang-en" onclick="toggleLanguage('en')">EN</button>
           <button class="lang-btn" id="lang-de" onclick="toggleLanguage('de')">DE</button>
@@ -284,10 +294,16 @@
           <!-- sync:status-pill --><span class="status-pill"><span data-lang="en">Available for Windows x64</span><span data-lang="de">Für Windows x64 verfügbar</span></span><!-- /sync:status-pill -->
           <h1 id="hero-title">Mesh Analysis, Simulation & <span>Offline AI</span> for Resin Printing</h1>
           <p id="hero-desc">Standalone Rust library (1.97.1) with a local dashboard, workshop and build-plate planner. Checks STLs, simulates peel forces and learns offline from confirmed outcomes — no running slicer or cloud required.</p>
+          <div class="dl-row">
+            <!-- sync:hero-dl --><div class="dl-item"><a class="btn btn-primary btn-lg" href="https://github.com/hellraicer/raycraft-ai-website/releases/download/v0.9.49/RayCraft-AI-0.9.49-Windows.dfplugin" rel="noopener"><span data-lang="en">Download RayCraft AI 0.9.49</span><span data-lang="de">RayCraft AI 0.9.49 herunterladen</span></a><small>Windows x64</small></div><!-- /sync:hero-dl -->
+            <div class="dl-item">
+              <a class="btn btn-secondary" href="https://github.com/hellraicer/RayCraft/releases" target="_blank" rel="noopener" id="btn-slicer">Get RayCraft Slicer</a>
+              <small data-i18n="slicer-hint">Requires RayCraft 0.4.0-beta.14 or newer</small>
+            </div>
+          </div>
           <div class="btn-group">
             <a class="btn btn-secondary" href="#license" data-i18n="nav-license">License</a>
-            <a class="btn btn-primary" href="#ai" id="btn-ai">Explore AI features</a>
-            <a class="btn btn-secondary" href="https://github.com/hellraicer/RayCraft" target="_blank" rel="noopener" id="btn-slicer">RayCraft Slicer on GitHub</a>
+            <a class="btn btn-secondary" href="#ai" id="btn-ai">Explore AI features</a>
             <a class="btn btn-secondary" href="https://hellraicer.github.io/RayCraft/" target="_blank" rel="noopener" data-i18n="btn-rcweb">RayCraft website</a>
             <a class="btn btn-secondary" href="#compatibility" data-i18n="nav-compat">Compatibility</a>
           </div>
@@ -703,7 +719,7 @@ its use, including lost data, failed prints and damage to equipment.
         "nav-ai": "KI & Lernen", "nav-geo": "Geometrie", "nav-ws": "Werkstatt", "nav-sim": "Simulation", "nav-cli": "CLI",
         "hero-title": "Mesh-Analyse, Simulation & <span>Offline-KI</span> für Resin-Druck",
         "hero-desc": "Eigenständige Rust-Bibliothek (1.97.1) mit lokalem Dashboard, Werkstatt und Bauplatten-Planung. Prüft STLs, simuliert Ablösekräfte und lernt offline aus bestätigten Druckergebnissen – ohne laufenden Slicer oder Cloud-Zwang.",
-        "btn-ai": "KI-Funktionen ansehen", "btn-slicer": "RayCraft Slicer auf GitHub",
+        "btn-ai": "KI-Funktionen ansehen", "btn-slicer": "RayCraft Slicer holen", "slicer-hint": "Benötigt RayCraft ab 0.4.0-beta.14",
         "st-ver": "Aktuelle Version", "st-loc": "127.0.0.1 · Offline", "st-dir": "Ausrichtungsrichtungen", "st-stl": "Max. STL-Größe", "st-plate": "Pro Bauplatte",
         "ov-t": "Dashboard-Übersicht (125 synthetische Beispieldrucke)", "ov-p": "Bestätigte Drucke, Erfolgsquote, Fehlerverteilung und aktive Lernmodelle auf einen Blick.",
         "ai-title": "Wie die lokale KI lernt & bewertet", "ai-desc": "Keine Blackbox-Cloud: Alle Modelle werden lokal auf deiner bestätigten Druckhistorie (<code>.local/learning/history.json</code>) trainiert, geprüft und bei Verschlechterung zurückgerollt.",
@@ -742,7 +758,7 @@ its use, including lost data, failed prints and damage to equipment.
         "nav-ai": "AI & Learning", "nav-geo": "Geometry", "nav-ws": "Workshop", "nav-sim": "Simulation", "nav-cli": "CLI",
         "hero-title": "Mesh Analysis, Simulation & <span>Offline AI</span> for Resin Printing",
         "hero-desc": "Standalone Rust library (1.97.1) with a local dashboard, workshop and build-plate planner. Checks STLs, simulates peel forces and learns offline from confirmed outcomes — no running slicer or cloud required.",
-        "btn-ai": "Explore AI features", "btn-slicer": "RayCraft Slicer on GitHub",
+        "btn-ai": "Explore AI features", "btn-slicer": "Get RayCraft Slicer", "slicer-hint": "Requires RayCraft 0.4.0-beta.14 or newer",
         "st-ver": "Current version", "st-loc": "127.0.0.1 · Offline", "st-dir": "Orientation axes", "st-stl": "Max STL size", "st-plate": "Per build plate",
         "ov-t": "Dashboard overview (125 synthetic demo prints)", "ov-p": "Confirmed prints, success rate, failure categories and active learned models at a glance.",
         "ai-title": "How the local AI learns & evaluates", "ai-desc": "No black-box cloud: all models are trained locally on your confirmed history (<code>.local/learning/history.json</code>), validated before activation and reversible via rollback.",
